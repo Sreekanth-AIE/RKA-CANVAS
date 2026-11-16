@@ -166,3 +166,58 @@ Unlike a scrolling gallery, the homepage Hero Carousel occupies a fixed viewport
    - A custom `<ResponsiveImage />` component renders dynamic `srcSet` (widths: 400px, 800px, 1200px, 1600px). Mobile visitors receive lightweight 30-50KB images, while 4K displays receive crisp high-res versions.
 3. **Local Dev Compatibility**:
    - In `npm run dev`, the `<ResponsiveImage />` component automatically falls back to serving the local static asset directly from `/projects/...`, ensuring zero broken images during local development.
+
+---
+
+## 9. Step-by-Step Implementation Plan & Execution Roadmap
+
+### Phase 1: Asset Pipeline & Raw Ingestion
+- **Source Directory**: `C:\Users\MeltingArk12\Desktop\RKA PROFILE\ppt_images` (102 images across 14 folders).
+- **Special Mappings**:
+  - `New folder` maps to `stonecraft-woods-banjara` (2 images: 1 .tif, 1 .png).
+  - `MR. RAJESH & MRS.MRUDULA’S FARM HOUSE` is currently empty; assign an architectural blueprint/rendering placeholder (`placeholder.svg` or temporary visual).
+- **Processing Engine (`scripts/process-images.mjs`)**:
+  - Ingest raw assets from presentation folders into `public/projects/[slug]/`.
+  - Convert non-browser `.tif` files and large `.png` files into web-standard `.webp` and optimized `.jpg`.
+  - Cap hero image widths to 1920px and gallery details to 1200px.
+
+### Phase 2: Master Excel & Data Synchronization Engine
+- **Excel Source of Truth**: `studio_data.xlsx` (created in project root with 6 sheets: `Projects`, `Hero_Carousel`, `About`, `Team`, `Contact`, `Instagram`).
+- **Dependencies**: `xlsx` (installed) + `image-size` (for binary dimension detection).
+- **Sync Engine (`scripts/sync-excel.mjs`)**:
+  - Parse all 6 sheets into `src/data/*.json` (`projects.json`, `home.json`, `about.json`, `team.json`, `contact.json`, `instagram.json`).
+  - Automatically scan `public/projects/[slug]/` to capture `width` and `height`, compute `aspectRatio`, and assign orientation tags (`landscape`, `portrait`, `square`).
+  - Inject the enriched images array directly into each project in `projects.json`.
+- **Workflow & Build Scripts**:
+  - Add npm script: `"sync:data": "node scripts/sync-excel.mjs"`.
+  - Add watcher script: `"dev:watch": "node scripts/watch-excel.mjs"`.
+  - Update `"build"` in `package.json`: `"node scripts/sync-excel.mjs && vite build"`.
+
+### Phase 3: Component Architecture & Dynamic Routing
+- **Canonical Route Unification**:
+  - Configure `App.tsx` routes with canonical pattern `/works/:category/:id`.
+  - Consolidate disparate detail pages (`HouseDetail.tsx`, `ApartmentDetail.tsx`, `OfficeDetail.tsx`, `MasterPlanDetail.tsx`) into a single, high-performance `ProjectDetail.tsx` (or route them dynamically).
+  - Implement uncropped architectural gallery layout with fullscreen lightbox modal (`object-contain` + image counter).
+- **Visual Styling Rules**:
+  - Enforce the grayscale hover rule (`grayscale group-hover:grayscale-0 transition-all duration-500`) on thumbnails/cards (Home featured, Works listing, Instagram).
+  - Ensure project detail gallery photos display in **full vivid architectural color immediately** (no grayscale).
+- **Page Data Wiring**:
+  - **Home (`Home.tsx`)**: Wire `HomeCarousel.tsx` to `home.json`, featured project grid to `projects.json`, and approach narrative.
+  - **Works Catalog (`Works.tsx`)**: Wire category filter tabs (`All`, `Houses`, `Offices`, `Apartments & Housing`, `Master Plans`) and listing cards to `projects.json`.
+  - **Category Pages (`Houses.tsx`, `Offices.tsx`, `Apartments.tsx`, `MasterPlans.tsx`)**: Filter `projects.json` dynamically by category.
+  - **About (`About.tsx`)**: Wire Vision, Process, and Commitment sections to `about.json`.
+  - **Team (`Team.tsx`)**: Wire leadership and associate profiles to `team.json`.
+  - **Contact (`Contact.tsx`)**: Wire coordinates, hours, map link, and form to `contact.json`.
+  - **Footer (`Footer.tsx`)**: Wire branding, quick links, and social links to `contact.json`/`footer.json`.
+  - **Instagram (`Instagram.tsx`)**: Wire feed grid to `instagram.json`.
+
+### Phase 4: Netlify Image CDN & Local Dev Fallback
+- Create `<ResponsiveImage />` component:
+  - Production mode: outputs Netlify Image CDN URLs `/.netlify/images?url=...&w=...&fm=webp&q=80` with dynamic `srcSet` (400w, 800w, 1200w, 1600w).
+  - Development mode: serves local static file directly from `/projects/...`.
+- Verify SPA redirect rule in `public/_redirects` (`/* /index.html 200`).
+
+### Phase 5: Verification & Quality Assurance
+- Run `npm run sync:data` to verify clean JSON generation.
+- Run `npm run build` to confirm zero TypeScript/Vite bundling errors.
+- Test real-time Excel updates locally: edit a cell in `studio_data.xlsx`, save, and verify HMR update in browser.
