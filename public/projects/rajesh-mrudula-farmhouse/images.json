@@ -1,0 +1,10 @@
+[
+  {
+    "filename": "picture-1.webp",
+    "fallback": "picture-1.jpg",
+    "width": 1600,
+    "height": 1000,
+    "aspectRatio": 1.6,
+    "orientation": "landscape"
+  }
+]

@@ -1,16 +1,20 @@
-
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Layout from '@/components/layout/Layout';
-import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import contactDataRaw from '@/data/contact.json';
+import { ContactInfo } from '@/data/types';
 
 const Contact = () => {
+  const contact = contactDataRaw as ContactInfo;
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: ''
   });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -19,162 +23,178 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, you would send this data to your backend
-    console.log('Form submitted:', formData);
-    alert('Message sent! We will get back to you soon.');
+    setSubmitted(true);
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (
     <Layout>
-      <section className="pt-8 md:pt-12 pb-16 md:pb-24">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl mb-12">Contact Us</h1>
-          
+      <section className="pt-8 md:pt-12 pb-24">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <header className="mb-16">
+            <span className="text-xs uppercase tracking-widest text-arch-medium block mb-2 font-mono">
+              Inquiries & Commissions
+            </span>
+            <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
+              Contact Studio RKA
+            </h1>
+            <p className="text-arch-medium text-lg font-light max-w-2xl leading-relaxed">
+              We welcome dialogue with prospective clients, developers, and collaborators regarding architectural commissions, master plans, and ecological design.
+            </p>
+          </header>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl md:text-3xl mb-6 flex items-center gap-2">
-                <MessageSquare size={24} className="text-arch-medium" />
-                Get in Touch
+              <h2 className="text-2xl font-light mb-6 flex items-center gap-2 text-arch-dark">
+                <MessageSquare size={20} className="text-arch-medium" />
+                Initiate a Project
               </h2>
-              <p className="text-arch-medium mb-8">
-                Have a project in mind? We'd love to hear from you. Fill out the form below and 
-                we'll get back to you as soon as possible.
+              <p className="text-arch-medium mb-8 text-sm font-light">
+                Please provide details regarding your site, scope of work, and project timeline. Our studio will review and respond promptly.
               </p>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-arch-dark mb-1">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3 py-2 border border-arch-lines/30 focus:border-arch-dark focus:outline-none bg-transparent"
-                  />
+
+              {submitted ? (
+                <div className="p-6 bg-arch-lines/10 border border-arch-lines/30 text-arch-dark text-sm animate-fade-in">
+                  Thank you for contacting Studio RKA. We have received your inquiry and will be in touch shortly.
                 </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-arch-dark mb-1">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3 py-2 border border-arch-lines/30 focus:border-arch-dark focus:outline-none bg-transparent"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-arch-dark mb-1">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3 py-2 border border-arch-lines/30 focus:border-arch-dark focus:outline-none bg-transparent"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-arch-dark mb-1">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-3 py-2 border border-arch-lines/30 focus:border-arch-dark focus:outline-none bg-transparent"
-                  ></textarea>
-                </div>
-                
-                <Button
-                  type="submit"
-                  className="bg-arch-dark hover:bg-black text-white px-6 py-3"
-                >
-                  Send Message
-                </Button>
-              </form>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label htmlFor="name" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
+                      Project Typology / Subject
+                    </label>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="e.g. Residential Villa, Master Plan, Experience Centre"
+                      required
+                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
+                      Project Overview
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={5}
+                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
+                    ></textarea>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="bg-arch-dark hover:bg-black text-white px-8 py-3 rounded-none uppercase text-xs tracking-widest font-medium"
+                  >
+                    Send Inquiry
+                  </Button>
+                </form>
+              )}
             </div>
-            
-            {/* Contact Info */}
-            <div className="lg:pl-12">
-              <h2 className="text-2xl md:text-3xl mb-6">Contact Information</h2>
-              <p className="text-arch-medium mb-8">
-                Feel free to reach out to us through any of the following channels. We're always open 
-                to discussing new projects, creative ideas, or opportunities to be part of your vision.
+
+            {/* Studio Coordinates */}
+            <div className="lg:pl-6 border-t lg:border-t-0 lg:border-l border-arch-lines/15 pt-8 lg:pt-0">
+              <h2 className="text-2xl font-light mb-6 text-arch-dark">Studio Coordinates</h2>
+              <p className="text-arch-medium mb-8 text-sm font-light leading-relaxed">
+                Our main office is situated in Hyderabad, Telangana. Consultations are available both in studio and on site by prior appointment.
               </p>
-              
-              <div className="space-y-6">
+
+              <div className="space-y-6 text-sm">
                 <div className="flex items-start gap-4">
-                  <Mail size={24} className="text-arch-medium flex-shrink-0 mt-1" />
+                  <Mail size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-medium mb-1">Email</h3>
-                    <a href="mailto:info@studiorka.com" className="text-arch-medium hover:text-arch-dark">
-                      info@studiorka.com
+                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Email</h3>
+                    <a href={`mailto:${contact.Email || 'info@studiorka.com'}`} className="text-arch-dark hover:underline">
+                      {contact.Email || 'info@studiorka.com'}
                     </a>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start gap-4">
-                  <Phone size={24} className="text-arch-medium flex-shrink-0 mt-1" />
+                  <Phone size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-medium mb-1">Phone</h3>
-                    <a href="tel:+1234567890" className="text-arch-medium hover:text-arch-dark">
-                      +1 (234) 567-890
-                    </a>
+                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Phone</h3>
+                    <span className="text-arch-dark">
+                      {contact.Phone || '+91 Hyderabad Studio'}
+                    </span>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start gap-4">
-                  <MapPin size={24} className="text-arch-medium flex-shrink-0 mt-1" />
+                  <MapPin size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-medium mb-1">Office</h3>
-                    <address className="not-italic text-arch-medium leading-relaxed">
-                      123 Architecture Street<br />
-                      Design District<br />
-                      Creativity City, 10001
+                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Office Address</h3>
+                    <address className="not-italic text-arch-dark leading-relaxed font-light">
+                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Studio RKA'}<br />
+                      {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
+                      {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
                     </address>
                   </div>
                 </div>
-                
-                <div className="pt-6">
-                  <h3 className="text-lg font-medium mb-3">Office Hours</h3>
-                  <div className="grid grid-cols-2 gap-2 text-arch-medium">
-                    <div>Monday - Friday:</div>
-                    <div>9:00 AM - 6:00 PM</div>
-                    <div>Saturday:</div>
-                    <div>By appointment</div>
-                    <div>Sunday:</div>
-                    <div>Closed</div>
+
+                <div className="pt-4 border-t border-arch-lines/15">
+                  <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-3 font-mono">Office Hours</h3>
+                  <div className="grid grid-cols-2 gap-2 text-xs text-arch-dark font-light">
+                    <div className="text-arch-medium">Monday – Friday:</div>
+                    <div>{contact.Office_Hours_Weekdays || '9:30 AM – 6:30 PM'}</div>
+                    <div className="text-arch-medium">Saturday:</div>
+                    <div>{contact.Office_Hours_Saturday || 'By appointment'}</div>
+                    <div className="text-arch-medium">Sunday:</div>
+                    <div>{contact.Office_Hours_Sunday || 'Closed'}</div>
                   </div>
                 </div>
-              </div>
-              
-              <div className="mt-12 border border-arch-lines/10 p-6">
-                <h3 className="text-lg font-medium mb-3">Map</h3>
-                <div className="aspect-[4/3] bg-arch-lines/10 grid-pattern relative">
-                  {/* In a real app, you would embed a map here */}
-                  <div className="flex items-center justify-center w-full h-full text-arch-medium">
-                    Interactive map would be displayed here
+
+                {contact.Google_Maps_URL && (
+                  <div className="pt-2">
+                    <a
+                      href={contact.Google_Maps_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-arch-dark underline underline-offset-4 hover:text-arch-medium"
+                    >
+                      View on Google Maps <ExternalLink size={12} />
+                    </a>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>

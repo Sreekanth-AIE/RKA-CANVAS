@@ -1,45 +1,13 @@
-
-import { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
-
-// Define types for our carousel items
-interface CarouselItem {
-  id: number;
-  image: string;
-  title: string;
-  description: string;
-}
-
-// Sample carousel data
-const carouselItems: CarouselItem[] = [
-  {
-    id: 1,
-    image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2000&auto=format&fit=crop",
-    title: "Riverside Residence",
-    description: "Modern family home with panoramic river views",
-  },
-  {
-    id: 2,
-    image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833?q=80&w=2000&auto=format&fit=crop",
-    title: "Urban Office Tower",
-    description: "Sustainable glass office complex in the city center",
-  },
-  {
-    id: 3,
-    image: "https://images.unsplash.com/photo-1497604401993-f2e922e5cb0a?q=80&w=2000&auto=format&fit=crop",
-    title: "Glass & Stone Apartments",
-    description: "Luxury living spaces combining traditional and modern materials",
-  },
-  {
-    id: 4,
-    image: "https://images.unsplash.com/photo-1466442929976-97f336a657be?q=80&w=2000&auto=format&fit=crop",
-    title: "Cultural Center",
-    description: "Award-winning public space celebrating local heritage",
-  },
-];
+import { ResponsiveImage } from '@/components/ui/responsive-image';
+import homeData from '@/data/home.json';
+import { HeroSlide } from '@/data/types';
 
 const HomeCarousel = () => {
+  const slides = (homeData.heroSlides || []) as HeroSlide[];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [touchStart, setTouchStart] = useState(0);
@@ -47,36 +15,23 @@ const HomeCarousel = () => {
   const [isDragging, setIsDragging] = useState(false);
   const isMobile = useIsMobile();
   
-  const slideDuration = 5000; // 5 seconds per slide
+  const slideDuration = 6000; // 6 seconds per slide
 
-  // Function to go to the next slide
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === carouselItems.length - 1 ? 0 : prevIndex + 1
-    );
-  }, []);
+    setCurrentIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  }, [slides.length]);
 
-  // Function to go to the previous slide
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? carouselItems.length - 1 : prevIndex - 1
-    );
+    setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
-  // Function to handle manual slide navigation
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
-    setIsAutoPlaying(false); // Stop auto-playing when user interacts
-    
-    // Resume auto-playing after 10 seconds of inactivity
-    const timer = setTimeout(() => {
-      setIsAutoPlaying(true);
-    }, 10000);
-    
+    setIsAutoPlaying(false);
+    const timer = setTimeout(() => setIsAutoPlaying(true), 10000);
     return () => clearTimeout(timer);
   };
 
-  // Touch event handlers for mobile swipe
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
     setIsAutoPlaying(false);
@@ -91,133 +46,112 @@ const HomeCarousel = () => {
   
   const handleTouchEnd = () => {
     setIsDragging(false);
-    if (!touchEnd) {
-      setTouchEnd(touchStart);
-      return;
-    }
-    
-    // Determine if a swipe occurred (more than 50px)
-    if (touchStart - touchEnd > 50) {
-      nextSlide(); // Swipe left
-    } else if (touchEnd - touchStart > 50) {
-      prevSlide(); // Swipe right
-    }
-    
-    // Reset touch values
+    if (!touchEnd) return;
+    if (touchStart - touchEnd > 50) nextSlide();
+    else if (touchEnd - touchStart > 50) prevSlide();
     setTouchStart(0);
     setTouchEnd(0);
-    
-    // Resume auto-playing after 10 seconds
-    const timer = setTimeout(() => {
-      setIsAutoPlaying(true);
-    }, 10000);
-    
+    const timer = setTimeout(() => setIsAutoPlaying(true), 10000);
     return () => clearTimeout(timer);
   };
 
-  // Mouse event handlers for desktop drag
-  const handleMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setTouchStart(e.clientX);
-    setIsAutoPlaying(false);
-    setIsDragging(true);
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseup', handleMouseUp);
-  };
-  
-  const handleMouseMove = (e: MouseEvent) => {
-    if (isDragging) {
-      setTouchEnd(e.clientX);
-    }
-  };
-  
-  const handleMouseUp = () => {
-    document.removeEventListener('mousemove', handleMouseMove);
-    document.removeEventListener('mouseup', handleMouseUp);
-    handleTouchEnd();
-  };
-  
-  // Set up auto-playing effect
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
-    
-    if (isAutoPlaying) {
+    if (isAutoPlaying && slides.length > 1) {
       interval = setInterval(nextSlide, slideDuration);
     }
-    
     return () => {
       if (interval) clearInterval(interval);
     };
-  }, [isAutoPlaying, nextSlide]);
+  }, [isAutoPlaying, nextSlide, slides.length]);
+
+  if (slides.length === 0) return null;
 
   return (
-    <div className="relative w-full h-[50vh] md:h-[80vh] overflow-hidden">
-      {/* Carousel Items */}
-      {carouselItems.map((item, index) => (
-        <div
-          key={item.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
-            currentIndex === index ? 'opacity-100 z-10' : 'opacity-0 z-0'
-          }`}
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url(${item.image})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onMouseDown={handleMouseDown}
-        >
-          <div className="absolute inset-0 flex items-end md:items-center justify-start p-8 md:p-16">
-            <div className="max-w-lg text-white">
-              <h2 className="text-2xl md:text-4xl font-light mb-2 md:mb-4">{item.title}</h2>
-              <p className="text-sm md:text-base opacity-80">{item.description}</p>
+    <div
+      className="relative w-full h-[65vh] md:h-[80vh] overflow-hidden bg-black select-none"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
+      {slides.map((slide, index) => {
+        const isActive = currentIndex === index;
+        return (
+          <div
+            key={slide.projectId}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+            }`}
+          >
+            {/* Background Image */}
+            <div className="absolute inset-0">
+              <ResponsiveImage
+                src={slide.image}
+                fallbackSrc={slide.imageFallback}
+                alt={slide.headline}
+                priority={index === 0}
+                className="w-full h-full object-cover brightness-[0.82]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+            </div>
+
+            {/* Slide Content */}
+            <div className="absolute inset-0 flex items-end justify-start p-8 md:p-16 pb-16 md:pb-20">
+              <div className="max-w-2xl text-white">
+                <span className="text-[11px] md:text-xs uppercase tracking-widest text-white/70 block mb-2 font-mono">
+                  Featured Architecture
+                </span>
+                <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-3 text-white">
+                  {slide.headline}
+                </h2>
+                <p className="text-sm md:text-base text-white/80 font-light mb-6 max-w-xl">
+                  {slide.tagline}
+                </p>
+                <Link
+                  to={slide.link}
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white border-b border-white/60 pb-1 hover:border-white transition-colors"
+                >
+                  Explore Project <ArrowRight size={14} />
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
-      
-      {/* Navigation Arrows */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-colors"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="text-white" size={isMobile ? 20 : 24} />
-      </button>
-      
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-colors"
-        aria-label="Next slide"
-      >
-        <ChevronRight className="text-white" size={isMobile ? 20 : 24} />
-      </button>
-      
-      {/* Indicators */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
-        {carouselItems.map((_, index) => (
+        );
+      })}
+
+      {/* Navigation Controls */}
+      {slides.length > 1 && (
+        <>
           <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`carousel-indicator w-16 md:w-20 rounded-none ${
-              currentIndex === index ? 'opacity-100' : 'opacity-50'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
+            onClick={prevSlide}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-black/40 text-white backdrop-blur-sm hover:bg-black/70 transition-colors"
+            aria-label="Previous slide"
           >
-            {currentIndex === index && (
-              <div 
-                className="carousel-indicator-progress"
-                style={{ 
-                  '--slide-duration': isAutoPlaying ? `${slideDuration}ms` : '0ms',
-                  animationPlayState: isAutoPlaying ? 'running' : 'paused' 
-                } as React.CSSProperties}
-              />
-            )}
+            <ChevronLeft size={isMobile ? 20 : 24} />
           </button>
-        ))}
-      </div>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-black/40 text-white backdrop-blur-sm hover:bg-black/70 transition-colors"
+            aria-label="Next slide"
+          >
+            <ChevronRight size={isMobile ? 20 : 24} />
+          </button>
+
+          {/* Indicators */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`h-0.5 transition-all duration-300 ${
+                  currentIndex === index ? 'w-10 md:w-14 bg-white' : 'w-4 md:w-6 bg-white/40'
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 };

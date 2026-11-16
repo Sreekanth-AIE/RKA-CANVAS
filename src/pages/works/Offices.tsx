@@ -1,195 +1,64 @@
-import { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import { ResponsiveImage } from '@/components/ui/responsive-image';
+import projectsData from '@/data/projects.json';
+import { Project } from '@/data/types';
 
 const OfficesPage = () => {
-  const projects = [
-    { 
-      id: "office-1", 
-      title: "Urban Office Tower", 
-      location: "San Francisco, USA",
-      image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833?q=80&w=800&auto=format&fit=crop",
-      featured: true
-    },
-    { 
-      id: "office-2", 
-      title: "Creative Co-Working", 
-      location: "Seattle, USA",
-      image: "https://images.unsplash.com/photo-1572025442646-866d16c84a54?q=80&w=800&auto=format&fit=crop",
-      featured: true
-    },
-    { 
-      id: "office-3", 
-      title: "Corporate Headquarters", 
-      location: "New York, USA",
-      image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=800&auto=format&fit=crop",
-      featured: true
-    },
-    { 
-      id: "office-4", 
-      title: "Tech Campus", 
-      location: "Austin, USA",
-      image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
-      featured: false
-    },
-    { 
-      id: "office-5", 
-      title: "Financial Center", 
-      location: "Chicago, USA",
-      image: "https://images.unsplash.com/photo-1462826303086-329426d1aef5?q=80&w=800&auto=format&fit=crop",
-      featured: false
-    },
-    { 
-      id: "office-6", 
-      title: "Innovation Lab", 
-      location: "Boston, USA",
-      image: "https://images.unsplash.com/photo-1505409859467-3a796fd5798e?q=80&w=800&auto=format&fit=crop",
-      featured: false
-    },
-    { 
-      id: "office-7", 
-      title: "Innovation Hub", 
-      location: "Portland, USA",
-      image: null,
-      featured: false
-    },
-    { 
-      id: "office-8", 
-      title: "Design Studio", 
-      location: "Miami, USA",
-      image: null,
-      featured: false
-    },
-    { 
-      id: "office-9", 
-      title: "Tech Pavilion", 
-      location: "Denver, USA",
-      image: null,
-      featured: false
-    },
-    { 
-      id: "office-10", 
-      title: "Startup Campus", 
-      location: "Montreal, Canada",
-      image: null,
-      featured: false
-    }
-  ];
-
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
-  const [shuffledProjects, setShuffledProjects] = useState([...projects]);
-  
-  useEffect(() => {
-    const featured = projects.filter(p => p.featured);
-    const nonFeatured = [...projects.filter(p => !p.featured)];
-    
-    for (let i = nonFeatured.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [nonFeatured[i], nonFeatured[j]] = [nonFeatured[j], nonFeatured[i]];
-    }
-    
-    setShuffledProjects([...featured, ...nonFeatured]);
-  }, []);
+  const offices = (projectsData as Project[]).filter(p => p.categorySlug === 'offices');
 
   return (
     <Layout>
-      <section className="py-16 md:py-24">
+      <section className="pt-8 md:pt-12 pb-24">
         <div className="container mx-auto px-4">
-          <div className="mb-12">
-            <Link to="/works" className="text-sm text-arch-accent hover:underline">← Back to Works</Link>
-            <h1 className="text-4xl md:text-5xl mt-6">Offices</h1>
-            <p className="mt-4 text-lg max-w-2xl">Our commercial office designs prioritize productivity, collaboration, and employee well-being, creating spaces that inspire innovation and reflect company culture.</p>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-arch-medium mb-8">
+            <Link to="/works" className="hover:text-arch-dark">Works</Link>
+            <span>/</span>
+            <span className="text-arch-dark font-medium">Offices</span>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div>
-              <div className="mb-10">
-                {shuffledProjects
-                  .filter(project => project.featured)
-                  .map((project) => (
-                    <div key={project.id} className="mb-6">
-                      <Link 
-                        to={`/works/offices/${project.id}`}
-                        className={`block group ${hoveredProject === project.id ? 'text-arch-dark' : ''}`}
-                        onMouseEnter={() => setHoveredProject(project.id)}
-                        onMouseLeave={() => setHoveredProject(null)}
-                      >
-                        <h3 className="text-xl uppercase group-hover:text-arch-dark transition-colors duration-300">{project.title}</h3>
-                        <p className="text-sm text-arch-medium mt-1">{project.location}</p>
-                      </Link>
-                    </div>
-                ))}
-              </div>
 
-              <div className="border-t border-arch-lines my-10"></div>
+          <div className="mb-12">
+            <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
+              Workspaces & Commercial Architecture
+            </h1>
+            <p className="text-arch-medium max-w-2xl font-light">
+              International-standard corporate headquarters, experience centres, and modern collaborative office environments.
+            </p>
+          </div>
 
-              <div>
-                {shuffledProjects
-                  .filter(project => !project.featured)
-                  .map((project) => (
-                    <div key={project.id} className="mb-4">
-                      <Link 
-                        to={`/works/offices/${project.id}`}
-                        className={`block group ${hoveredProject === project.id ? 'text-arch-dark' : ''}`}
-                        onMouseEnter={() => setHoveredProject(project.id)}
-                        onMouseLeave={() => setHoveredProject(null)}
-                      >
-                        <h3 className="text-base uppercase group-hover:text-arch-dark transition-colors duration-300">{project.title}</h3>
-                        <p className="text-xs text-arch-medium mt-0.5">{project.location}</p>
-                      </Link>
-                    </div>
-                ))}
-              </div>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {offices.map((project) => (
+              <Link
+                key={project.id}
+                to={`/works/offices/${project.id}`}
+                className="group block"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-arch-lines/10 mb-4">
+                  <ResponsiveImage
+                    src={project.heroImage}
+                    fallbackSrc={project.heroImageFallback}
+                    alt={project.title}
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500 ease-out"
+                  />
+                  <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur-sm text-[10px] uppercase tracking-widest px-2 py-1 text-arch-dark">
+                    {project.subcategory || 'Commercial'}
+                  </div>
+                </div>
 
-            <div className="grid grid-cols-6 gap-3 content-start">
-              {shuffledProjects.map((project, index) => {
-                // Create a more visually interesting layout
-                let columnSpan = "col-span-2";
-                let aspectRatio = "aspect-[4/3]";
-                
-                // Make featured projects larger
-                if (project.featured) {
-                  // First featured project spans 4 columns
-                  if (index === 0) {
-                    columnSpan = "col-span-3";
-                    aspectRatio = "aspect-[3/2]";
-                  } 
-                  // Second featured project spans 3 columns
-                  else if (index === 1) {
-                    columnSpan = "col-span-3";
-                    aspectRatio = "aspect-[3/2]";
-                  }
-                  // Third featured project spans 3 columns
-                  else if (index === 2) {
-                    columnSpan = "col-span-3";
-                    aspectRatio = "aspect-[3/2]";
-                  }
-                }
-                
-                return (
-                  <Link
-                    key={project.id}
-                    to={`/works/offices/${project.id}`}
-                    className={`${columnSpan} ${aspectRatio} overflow-hidden bg-arch-accent/5 hover:shadow-md transition-all duration-300`}
-                    onMouseEnter={() => setHoveredProject(project.id)}
-                    onMouseLeave={() => setHoveredProject(null)}
-                  >
-                    {project.image ? (
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className={`w-full h-full object-cover transition-all duration-500 ${hoveredProject === project.id ? '' : 'grayscale'}`}
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-arch-medium">
-                        Coming Soon
-                      </div>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
+                <div className="space-y-1">
+                  <div className="flex justify-between items-baseline gap-2">
+                    <h3 className="text-lg font-light text-arch-dark group-hover:underline underline-offset-4 tracking-tight">
+                      {project.title}
+                    </h3>
+                  </div>
+                  <div className="flex justify-between text-xs text-arch-medium">
+                    <span>{project.location}</span>
+                    <span>{project.client}</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

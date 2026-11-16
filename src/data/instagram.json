@@ -1,0 +1,34 @@
+{
+  "handle": "@studio.rka",
+  "url": "https://instagram.com/studio.rka",
+  "posts": [
+    {
+      "id": "post-1",
+      "image": "[insta-1.webp]",
+      "caption": "Framing light and shadow: KSE Farm House pavilion details.",
+      "likes": 142,
+      "comments": 8
+    },
+    {
+      "id": "post-2",
+      "image": "[insta-2.webp]",
+      "caption": "Native flora and Miyawaki canopy flourishing at PRANA, Moinabad.",
+      "likes": 215,
+      "comments": 14
+    },
+    {
+      "id": "post-3",
+      "image": "[insta-3.webp]",
+      "caption": "Textured stone meets raw concrete at Stonecraft Experience Centre.",
+      "likes": 189,
+      "comments": 11
+    },
+    {
+      "id": "post-4",
+      "image": "[insta-4.webp]",
+      "caption": "On-site progress: Cantilevered decks taking shape in Gandipet.",
+      "likes": 164,
+      "comments": 6
+    }
+  ]
+}

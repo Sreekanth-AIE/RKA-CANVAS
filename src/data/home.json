@@ -1,0 +1,53 @@
+{
+  "heroSlides": [
+    {
+      "projectId": "prana",
+      "headline": "PRANA Ecological Sanctuary",
+      "tagline": "Harmonizing contemporary master planning with native Miyawaki forests",
+      "image": "/projects/prana/picture-1.webp",
+      "imageFallback": "/projects/prana/picture-1.jpg",
+      "link": "/works/masterplans/prana"
+    },
+    {
+      "projectId": "stonecraft-experience-centre",
+      "headline": "Stonecraft Experience Centre",
+      "tagline": "Crafting high-performance international office environments",
+      "image": "/projects/stonecraft-experience-centre/picture-1.webp",
+      "imageFallback": "/projects/stonecraft-experience-centre/picture-1.jpg",
+      "link": "/works/offices/stonecraft-experience-centre"
+    },
+    {
+      "projectId": "kse-farm-house",
+      "headline": "KSE Farm House",
+      "tagline": "Minimalist pavilions embedded within the Turkapally countryside",
+      "image": "/projects/kse-farm-house/picture-1.webp",
+      "imageFallback": "/projects/kse-farm-house/picture-1.jpg",
+      "link": "/works/houses/kse-farm-house"
+    },
+    {
+      "projectId": "pratap-reddy-residence",
+      "headline": "Pratap Reddy Residence",
+      "tagline": "Bespoke luxury residences anchored by sculptural architectural forms",
+      "image": "/projects/pratap-reddy-residence/picture-1.webp",
+      "imageFallback": "/projects/pratap-reddy-residence/picture-1.jpg",
+      "link": "/works/houses/pratap-reddy-residence"
+    }
+  ],
+  "featuredProjectIds": [
+    "kse-farm-house",
+    "narendar-reddy-residence",
+    "karnati-srinivas-residence",
+    "pratap-reddy-residence",
+    "stonecraft-experience-centre",
+    "living-spaces",
+    "prana",
+    "stonecraft-woods-shamshabad"
+  ],
+  "approach": {
+    "title": "Architecture of Restraint and Context",
+    "paragraphs": [
+      "At Studio RKA, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.",
+      "From expansive lakefront residences to dense ecological master plans, our work synthesizes contemporary spatial rigor with regional vernacular craftsmanship."
+    ]
+  }
+}

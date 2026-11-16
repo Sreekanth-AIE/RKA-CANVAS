@@ -1,88 +1,87 @@
-
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, Instagram, Linkedin, MapPin } from 'lucide-react';
+import { Mail, Phone, Instagram, MapPin } from 'lucide-react';
+import contactDataRaw from '@/data/contact.json';
+import { ContactInfo } from '@/data/types';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+  const contact = contactDataRaw as ContactInfo;
+
   return (
     <footer className="bg-arch-background border-t border-arch-lines/10 pt-16 pb-8">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Contact Info */}
+          {/* Studio Contact */}
           <div className="space-y-4">
-            <h3 className="text-xl font-light mb-4">Contact</h3>
-            <p className="flex items-center gap-2 text-arch-medium">
+            <h3 className="text-xl font-light mb-4">Studio RKA</h3>
+            <p className="flex items-center gap-2 text-arch-medium text-sm">
               <Mail size={16} />
-              <a href="mailto:info@studiorka.com" className="hover:text-arch-dark">info@studiorka.com</a>
+              <a href={`mailto:${contact.Email || 'info@studiorka.com'}`} className="hover:text-arch-dark">
+                {contact.Email || 'info@studiorka.com'}
+              </a>
             </p>
-            <p className="flex items-center gap-2 text-arch-medium">
-              <Phone size={16} />
-              <a href="tel:+1234567890" className="hover:text-arch-dark">+1 (234) 567-890</a>
-            </p>
-            <p className="flex items-start gap-2 text-arch-medium">
+            {contact.Phone && !contact.Phone.includes('[') && (
+              <p className="flex items-center gap-2 text-arch-medium text-sm">
+                <Phone size={16} />
+                <span className="hover:text-arch-dark">{contact.Phone}</span>
+              </p>
+            )}
+            <p className="flex items-start gap-2 text-arch-medium text-sm">
               <MapPin size={16} className="mt-1 flex-shrink-0" />
-              <span>123 Architecture Street<br />Design District<br />Creativity City, 10001</span>
+              <span>
+                {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Studio RKA'}<br />
+                {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
+                {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
+              </span>
             </p>
           </div>
-          
+
           {/* Quick Links */}
           <div>
-            <h3 className="text-xl font-light mb-4">Quick Links</h3>
-            <div className="grid grid-cols-2 gap-2">
+            <h3 className="text-xl font-light mb-4">Monograph Navigation</h3>
+            <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="space-y-2">
                 <p><Link to="/" className="text-arch-medium hover:text-arch-dark">Home</Link></p>
-                <p><Link to="/about" className="text-arch-medium hover:text-arch-dark">About</Link></p>
-                <p><Link to="/works" className="text-arch-medium hover:text-arch-dark">Works</Link></p>
-                <p><Link to="/team" className="text-arch-medium hover:text-arch-dark">Team</Link></p>
+                <p><Link to="/about" className="text-arch-medium hover:text-arch-dark">About Practice</Link></p>
+                <p><Link to="/works" className="text-arch-medium hover:text-arch-dark">All Works (15)</Link></p>
+                <p><Link to="/team" className="text-arch-medium hover:text-arch-dark">Our Team</Link></p>
               </div>
               <div className="space-y-2">
                 <p><Link to="/works/houses" className="text-arch-medium hover:text-arch-dark">Houses</Link></p>
                 <p><Link to="/works/offices" className="text-arch-medium hover:text-arch-dark">Offices</Link></p>
-                <p><Link to="/works/apartments" className="text-arch-medium hover:text-arch-dark">Apartments</Link></p>
+                <p><Link to="/works/apartments" className="text-arch-medium hover:text-arch-dark">Apartments & Housing</Link></p>
                 <p><Link to="/works/masterplans" className="text-arch-medium hover:text-arch-dark">Master Plans</Link></p>
               </div>
             </div>
           </div>
-          
-          {/* Social & Subscribe */}
+
+          {/* Follow Us / Social */}
           <div>
-            <h3 className="text-xl font-light mb-4">Follow Us</h3>
+            <h3 className="text-xl font-light mb-4">Journal & Social</h3>
             <div className="flex gap-4 mb-6">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full border border-arch-lines/30 flex items-center justify-center hover:border-arch-dark transition-colors">
+              <a
+                href={contact.Instagram_URL || 'https://instagram.com/studio.rka'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full border border-arch-lines/30 flex items-center justify-center hover:border-arch-dark transition-colors"
+                aria-label="Instagram"
+              >
                 <Instagram size={18} />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-arch-lines/30 flex items-center justify-center hover:border-arch-dark transition-colors">
-                <Linkedin size={18} />
-              </a>
             </div>
-            <div>
-              <p className="text-sm text-arch-medium mb-3">Stay updated with our latest projects</p>
-              <form className="flex">
-                <input 
-                  type="email" 
-                  placeholder="Your email" 
-                  className="bg-transparent border border-arch-lines/30 px-3 py-2 text-sm flex-1 focus:outline-none focus:border-arch-dark"
-                />
-                <button 
-                  type="submit"
-                  className="bg-arch-dark text-white px-4 py-2 text-sm hover:bg-black transition-colors"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
+            <p className="text-xs text-arch-medium leading-relaxed font-light">
+              Follow {contact.Instagram_Handle || '@studio.rka'} for ongoing construction monographs, spatial studies, and ecological master planning updates across Telangana.
+            </p>
           </div>
         </div>
-        
+
         {/* Copyright */}
-        <div className="mt-16 pt-6 border-t border-arch-lines/10 text-sm text-arch-medium flex flex-col md:flex-row justify-between gap-4">
-          <p>© {currentYear} Studio RKA. All rights reserved.</p>
+        <div className="mt-16 pt-6 border-t border-arch-lines/10 text-xs text-arch-medium flex flex-col md:flex-row justify-between gap-4 font-mono">
+          <p>© {currentYear} Studio RKA Architects. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-arch-dark">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-arch-dark">Terms of Service</Link>
+            <Link to="/works" className="hover:text-arch-dark">Portfolio</Link>
+            <Link to="/contact" className="hover:text-arch-dark">Contact Atelier</Link>
           </div>
         </div>
       </div>

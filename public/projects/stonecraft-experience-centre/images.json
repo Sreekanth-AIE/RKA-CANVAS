@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "picture-1.webp",
+    "fallback": "picture-1.jpg",
+    "width": 1818,
+    "height": 1364,
+    "aspectRatio": 1.333,
+    "orientation": "landscape"
+  },
+  {
+    "filename": "picture-2.webp",
+    "fallback": "picture-2.jpg",
+    "width": 1108,
+    "height": 624,
+    "aspectRatio": 1.776,
+    "orientation": "landscape"
+  },
+  {
+    "filename": "picture-3.webp",
+    "fallback": "picture-3.jpg",
+    "width": 829,
+    "height": 1440,
+    "aspectRatio": 0.576,
+    "orientation": "portrait"
+  },
+  {
+    "filename": "picture-4.webp",
+    "fallback": "picture-4.jpg",
+    "width": 1024,
+    "height": 317,
+    "aspectRatio": 3.23,
+    "orientation": "landscape"
+  },
+  {
+    "filename": "picture-5.webp",
+    "fallback": "picture-5.jpg",
+    "width": 426,
+    "height": 180,
+    "aspectRatio": 2.367,
+    "orientation": "landscape"
+  },
+  {
+    "filename": "picture-6.webp",
+    "fallback": "picture-6.jpg",
+    "width": 1609,
+    "height": 367,
+    "aspectRatio": 4.384,
+    "orientation": "landscape"
+  }
+]
