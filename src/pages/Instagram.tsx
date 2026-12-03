@@ -26,7 +26,7 @@ const Instagram = () => {
                 Visual Feed
               </span>
               <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-2">
-                Studio Journal
+                Journal
               </h1>
               <p className="text-arch-medium text-sm font-light">
                 Follow our on-site progress, material explorations, and architectural monographs.
@@ -34,13 +34,13 @@ const Instagram = () => {
             </div>
 
             <a
-              href={data.url || 'https://instagram.com/studio.rka'}
+              href={data.url || 'https://instagram.com/'}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-arch-dark text-white text-xs uppercase tracking-widest font-medium hover:bg-black transition-colors"
             >
               <InstagramIcon size={14} />
-              <span>{data.handle || '@studio.rka'}</span>
+              <span>{data.handle || '[instagram handle]'}</span>
               <ExternalLink size={12} />
             </a>
           </header>
@@ -54,7 +54,7 @@ const Instagram = () => {
               return (
                 <a
                   key={post.id}
-                  href={data.url || 'https://instagram.com/studio.rka'}
+                  href={data.url || 'https://instagram.com/'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block relative aspect-square bg-arch-lines/10 overflow-hidden"

@@ -21,7 +21,7 @@ npm run dev          # http://localhost:8080
 
 All site text and project data come from the Excel workbook in the project root.
 
-1. Edit `studio_data.xlsx` (sheets: Projects, Hero_Carousel, About, Team, Contact, Instagram).
+1. Edit `site_data.xlsx` (sheets: Projects, Hero_Carousel, About, Team, Contact, Instagram).
 2. Run `npm run sync:data` to regenerate the JSON files in `src/data/`.
    Or run `npm run dev:watch` alongside `npm run dev` to sync automatically when the workbook is saved.
 

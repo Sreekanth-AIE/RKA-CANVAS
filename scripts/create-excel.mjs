@@ -249,7 +249,7 @@ const aboutData = [
   {
     Section_Name: 'Vision',
     Title: 'Architecture Rooted in Context and Restraint',
-    Paragraph_Text: 'Studio RKA is a contemporary architectural and master planning practice based in Hyderabad. We believe exceptional spaces emerge from an uncompromising respect for site topography, climatic honesty, and material authenticity.',
+    Paragraph_Text: 'RK Architects is a contemporary architectural and master planning practice based in Hyderabad. We believe exceptional spaces emerge from an uncompromising respect for site topography, climatic honesty, and material authenticity.',
     Image_File: '[about-vision.webp]'
   },
   {
@@ -290,18 +290,18 @@ const teamData = [
 
 // 5. Contact Sheet Data
 const contactData = [
-  { Field_Key: 'Firm_Name', Field_Value: 'Studio RKA' },
-  { Field_Key: 'Email', Field_Value: 'info@studiorka.com' },
+  { Field_Key: 'Firm_Name', Field_Value: 'RK Architects' },
+  { Field_Key: 'Email', Field_Value: '[email address]' },
   { Field_Key: 'Phone', Field_Value: '+91 [Phone Number]' },
-  { Field_Key: 'Address_Line_1', Field_Value: '[Studio RKA, Plot / Suite No.]' },
+  { Field_Key: 'Address_Line_1', Field_Value: '[RK Architects, Plot / Suite No.]' },
   { Field_Key: 'Address_Line_2', Field_Value: '[Road No., Jubilee Hills / Banjara Hills / Kokapet]' },
   { Field_Key: 'City_Pincode', Field_Value: 'Hyderabad, Telangana 5000XX' },
   { Field_Key: 'Office_Hours_Weekdays', Field_Value: '9:30 AM – 6:30 PM' },
   { Field_Key: 'Office_Hours_Saturday', Field_Value: '10:00 AM – 2:00 PM (By Appointment)' },
   { Field_Key: 'Office_Hours_Sunday', Field_Value: 'Closed' },
-  { Field_Key: 'Google_Maps_URL', Field_Value: 'https://maps.google.com/?q=[Studio+RKA+Hyderabad]' },
-  { Field_Key: 'Instagram_Handle', Field_Value: '@studio.rka' },
-  { Field_Key: 'Instagram_URL', Field_Value: 'https://instagram.com/studio.rka' }
+  { Field_Key: 'Google_Maps_URL', Field_Value: 'https://maps.google.com/?q=[RK+Architects+Hyderabad]' },
+  { Field_Key: 'Instagram_Handle', Field_Value: '[instagram handle]' },
+  { Field_Key: 'Instagram_URL', Field_Value: 'https://instagram.com/' }
 ];
 
 // 6. Instagram Sheet Data
@@ -364,7 +364,7 @@ addSheetWithWidths(wb, teamData, 'Team');
 addSheetWithWidths(wb, contactData, 'Contact');
 addSheetWithWidths(wb, instagramData, 'Instagram');
 
-const outputPath = path.resolve(process.cwd(), 'studio_data.xlsx');
+const outputPath = path.resolve(process.cwd(), 'site_data.xlsx');
 XLSX.writeFile(wb, outputPath);
 console.log('Successfully created:', outputPath);
 

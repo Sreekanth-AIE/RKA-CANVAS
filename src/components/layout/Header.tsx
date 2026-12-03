@@ -25,7 +25,7 @@ const Header = () => {
         {/* Logo */}
         <Link to="/" className="z-50">
           <div className="font-medium text-lg md:text-xl tracking-wide">
-            <span className="font-light">studio</span> <span className="font-semibold">RKA</span>
+            <span className="font-semibold">RK</span> <span className="font-light">Architects</span>
           </div>
         </Link>
         

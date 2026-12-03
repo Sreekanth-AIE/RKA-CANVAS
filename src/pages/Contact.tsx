@@ -36,7 +36,7 @@ const Contact = () => {
               Inquiries & Commissions
             </span>
             <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
-              Contact Studio RKA
+              Contact RK Architects
             </h1>
             <p className="text-arch-medium text-lg font-light max-w-2xl leading-relaxed">
               We welcome dialogue with prospective clients, developers, and collaborators regarding architectural commissions, master plans, and ecological design.
@@ -51,12 +51,12 @@ const Contact = () => {
                 Initiate a Project
               </h2>
               <p className="text-arch-medium mb-8 text-sm font-light">
-                Please provide details regarding your site, scope of work, and project timeline. Our studio will review and respond promptly.
+                Please provide details regarding your site, scope of work, and project timeline. Our team will review and respond promptly.
               </p>
 
               {submitted ? (
                 <div className="p-6 bg-arch-lines/10 border border-arch-lines/30 text-arch-dark text-sm animate-fade-in">
-                  Thank you for contacting Studio RKA. We have received your inquiry and will be in touch shortly.
+                  Thank you for contacting RK Architects. We have received your inquiry and will be in touch shortly.
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -131,11 +131,11 @@ const Contact = () => {
               )}
             </div>
 
-            {/* Studio Coordinates */}
+            {/* Office Details */}
             <div className="lg:pl-6 border-t lg:border-t-0 lg:border-l border-arch-lines/15 pt-8 lg:pt-0">
-              <h2 className="text-2xl font-light mb-6 text-arch-dark">Studio Coordinates</h2>
+              <h2 className="text-2xl font-light mb-6 text-arch-dark">Office Details</h2>
               <p className="text-arch-medium mb-8 text-sm font-light leading-relaxed">
-                Our main office is situated in Hyderabad, Telangana. Consultations are available both in studio and on site by prior appointment.
+                Our main office is situated in Hyderabad, Telangana. Consultations are available both at our office and on site by prior appointment.
               </p>
 
               <div className="space-y-6 text-sm">
@@ -143,8 +143,8 @@ const Contact = () => {
                   <Mail size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Email</h3>
-                    <a href={`mailto:${contact.Email || 'info@studiorka.com'}`} className="text-arch-dark hover:underline">
-                      {contact.Email || 'info@studiorka.com'}
+                    <a href={`mailto:${contact.Email || '[email address]'}`} className="text-arch-dark hover:underline">
+                      {contact.Email || '[email address]'}
                     </a>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ const Contact = () => {
                   <div>
                     <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Phone</h3>
                     <span className="text-arch-dark">
-                      {contact.Phone || '+91 Hyderabad Studio'}
+                      {contact.Phone || '+91 [Phone Number]'}
                     </span>
                   </div>
                 </div>
@@ -164,7 +164,7 @@ const Contact = () => {
                   <div>
                     <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Office Address</h3>
                     <address className="not-italic text-arch-dark leading-relaxed font-light">
-                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Studio RKA'}<br />
+                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'RK Architects'}<br />
                       {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
                       {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
                     </address>

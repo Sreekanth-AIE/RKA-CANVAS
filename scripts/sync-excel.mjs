@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import XLSX from 'xlsx';
 
-const EXCEL_PATH = path.resolve(process.cwd(), 'studio_data.xlsx');
+const EXCEL_PATH = path.resolve(process.cwd(), 'site_data.xlsx');
 const DATA_DIR = path.resolve(process.cwd(), 'src', 'data');
 const PROJECTS_PUBLIC_DIR = path.resolve(process.cwd(), 'public', 'projects');
 
@@ -97,7 +97,7 @@ function syncExcelData() {
     approach: {
       title: "Architecture of Restraint and Context",
       paragraphs: [
-        "At Studio RKA, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.",
+        "At RK Architects, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.",
         "From expansive lakefront residences to dense ecological master plans, our work synthesizes contemporary spatial rigor with regional vernacular craftsmanship."
       ]
     }
@@ -137,8 +137,8 @@ function syncExcelData() {
   // 6. Parse Instagram
   const rawInsta = XLSX.utils.sheet_to_json(wb.Sheets['Instagram'] || {});
   const instagramData = {
-    handle: contactData.Instagram_Handle || '@studio.rka',
-    url: contactData.Instagram_URL || 'https://instagram.com/studio.rka',
+    handle: contactData.Instagram_Handle || '[instagram handle]',
+    url: contactData.Instagram_URL || 'https://instagram.com/',
     posts: rawInsta.map(row => ({
       id: String(row.Post_ID || '').trim(),
       image: String(row.Image_File || '').trim(),

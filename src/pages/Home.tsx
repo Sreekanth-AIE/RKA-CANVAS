@@ -13,7 +13,7 @@ const Home = () => {
   const approach = homeData.approach || {
     title: "Architecture of Restraint and Context",
     paragraphs: [
-      "At Studio RKA, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.",
+      "At RK Architects, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.",
       "From expansive lakefront residences to dense ecological master plans, our work synthesizes contemporary spatial rigor with regional vernacular craftsmanship."
     ]
   };
@@ -89,7 +89,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Our Approach / Studio Philosophy */}
+      {/* Our Approach / Philosophy */}
       <section className="py-20 bg-arch-dark text-white">
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <span className="text-xs uppercase tracking-widest text-white/60 block mb-3 font-mono">
@@ -108,7 +108,7 @@ const Home = () => {
               to="/about"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white border-b border-white/40 pb-1 hover:border-white transition-colors"
             >
-              Read About Studio RKA <ArrowRight size={14} />
+              Read About RK Architects <ArrowRight size={14} />
             </Link>
           </div>
         </div>
