@@ -40,4 +40,4 @@ Project images live in `public/projects/<project-id>/` as `picture-1.webp`, `pic
 
 ## Deployment
 
-Netlify runs `npm run build` and publishes `dist/`. `public/_redirects` sends all routes to `index.html` so client-side routing works.
+Netlify runs `npm run build` and publishes `dist/` (Node 22). All Netlify settings are in `netlify.toml`: build command, the single-page-app fallback to `index.html`, security headers and caching.
