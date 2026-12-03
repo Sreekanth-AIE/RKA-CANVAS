@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local working notes, to-do lists and reports (never commit)
+project-notes/
+
+# Standalone image upscaling tool (will move to its own repo)
+image-upscaler/
+
+# Local-only source files (original PPT images, archives) - never commit or deploy
+local-assets/
+*.zip

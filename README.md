@@ -1,73 +1,43 @@
-# Welcome to your Lovable project
+# RK Architects — Portfolio Website
 
-## Project info
+Portfolio and project gallery for an architecture and master-planning practice in Hyderabad, Telangana. Hosted on Netlify.
 
-**URL**: https://lovable.dev/projects/9928e394-2d70-4c26-a9ce-3f7edc4b7cfc
+## Tech stack
 
-## How can I edit this code?
+- Vite + React 18 + TypeScript
+- Tailwind CSS (shadcn/ui components)
+- React Router
 
-There are several ways of editing your application.
+## Run locally
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/9928e394-2d70-4c26-a9ce-3f7edc4b7cfc) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 18+.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev          # http://localhost:8080
 ```
 
-**Edit a file directly in GitHub**
+## Updating content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+All site text and project data come from the Excel workbook in the project root.
 
-**Use GitHub Codespaces**
+1. Edit `studio_data.xlsx` (sheets: Projects, Hero_Carousel, About, Team, Contact, Instagram).
+2. Run `npm run sync:data` to regenerate the JSON files in `src/data/`.
+   Or run `npm run dev:watch` alongside `npm run dev` to sync automatically when the workbook is saved.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Project images live in `public/projects/<project-id>/` as `picture-1.webp`, `picture-1.jpg`, and so on, with an `images.json` manifest. `scripts/process-images.py` creates them from the original photos.
 
-## What technologies are used for this project?
+## Scripts
 
-This project is built with:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run sync:data` | Convert the Excel workbook to `src/data/*.json` |
+| `npm run dev:watch` | Watch the workbook and re-sync on save |
+| `npm run build` | Sync data, then build the production site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Deployment
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/9928e394-2d70-4c26-a9ce-3f7edc4b7cfc) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Netlify runs `npm run build` and publishes `dist/`. `public/_redirects` sends all routes to `index.html` so client-side routing works.
