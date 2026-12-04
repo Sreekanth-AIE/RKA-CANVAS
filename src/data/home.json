@@ -6,7 +6,7 @@
       "tagline": "Harmonizing contemporary master planning with native Miyawaki forests",
       "image": "/projects/prana/picture-1.webp",
       "imageFallback": "/projects/prana/picture-1.jpg",
-      "link": "/works/masterplans/prana"
+      "link": "/projects/prana"
     },
     {
       "projectId": "stonecraft-experience-centre",
@@ -14,7 +14,7 @@
       "tagline": "Crafting high-performance international office environments",
       "image": "/projects/stonecraft-experience-centre/picture-1.webp",
       "imageFallback": "/projects/stonecraft-experience-centre/picture-1.jpg",
-      "link": "/works/offices/stonecraft-experience-centre"
+      "link": "/projects/stonecraft-experience-centre"
     },
     {
       "projectId": "kse-farm-house",
@@ -22,22 +22,22 @@
       "tagline": "Minimalist pavilions embedded within the Turkapally countryside",
       "image": "/projects/kse-farm-house/picture-1.webp",
       "imageFallback": "/projects/kse-farm-house/picture-1.jpg",
-      "link": "/works/houses/kse-farm-house"
+      "link": "/projects/kse-farm-house"
     },
     {
-      "projectId": "pratap-reddy-residence",
+      "projectId": "mr-pratap-reddy-residence",
       "headline": "Pratap Reddy Residence",
       "tagline": "Bespoke luxury residences anchored by sculptural architectural forms",
-      "image": "/projects/pratap-reddy-residence/picture-1.webp",
-      "imageFallback": "/projects/pratap-reddy-residence/picture-1.jpg",
-      "link": "/works/houses/pratap-reddy-residence"
+      "image": "/projects/mr-pratap-reddy-residence/picture-1.webp",
+      "imageFallback": "/projects/mr-pratap-reddy-residence/picture-1.jpg",
+      "link": "/projects/mr-pratap-reddy-residence"
     }
   ],
   "featuredProjectIds": [
     "kse-farm-house",
-    "narendar-reddy-residence",
-    "karnati-srinivas-residence",
-    "pratap-reddy-residence",
+    "mr-narendar-reddy-residence",
+    "mr-karnati-srinivas-residence",
+    "mr-pratap-reddy-residence",
     "stonecraft-experience-centre",
     "living-spaces",
     "prana",

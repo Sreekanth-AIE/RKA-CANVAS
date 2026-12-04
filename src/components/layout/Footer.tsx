@@ -2,7 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, Instagram, MapPin } from 'lucide-react';
 import contactDataRaw from '@/data/contact.json';
-import { ContactInfo } from '@/data/types';
+import categoriesData from '@/data/categories.json';
+import projectsData from '@/data/projects.json';
+import { Category, ContactInfo } from '@/data/types';
+
+const categories = categoriesData as Category[];
+const projectCount = projectsData.length;
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -44,14 +49,13 @@ const Footer = () => {
               <div className="space-y-2">
                 <p><Link to="/" className="text-arch-medium hover:text-arch-dark">Home</Link></p>
                 <p><Link to="/about" className="text-arch-medium hover:text-arch-dark">About Practice</Link></p>
-                <p><Link to="/works" className="text-arch-medium hover:text-arch-dark">All Works (15)</Link></p>
+                <p><Link to="/works" className="text-arch-medium hover:text-arch-dark">All Works ({projectCount})</Link></p>
                 <p><Link to="/team" className="text-arch-medium hover:text-arch-dark">Our Team</Link></p>
               </div>
               <div className="space-y-2">
-                <p><Link to="/works/houses" className="text-arch-medium hover:text-arch-dark">Houses</Link></p>
-                <p><Link to="/works/offices" className="text-arch-medium hover:text-arch-dark">Offices</Link></p>
-                <p><Link to="/works/apartments" className="text-arch-medium hover:text-arch-dark">Apartments & Housing</Link></p>
-                <p><Link to="/works/masterplans" className="text-arch-medium hover:text-arch-dark">Master Plans</Link></p>
+                {categories.map(c => (
+                  <p key={c.slug}><Link to={`/works/${c.slug}`} className="text-arch-medium hover:text-arch-dark">{c.label}</Link></p>
+                ))}
               </div>
             </div>
           </div>

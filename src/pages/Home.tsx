@@ -46,7 +46,7 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProjects.map((project) => {
-              const canonicalUrl = `/works/${project.categorySlug}/${project.id}`;
+              const canonicalUrl = `/projects/${project.id}`;
               return (
                 <Link
                   key={project.id}

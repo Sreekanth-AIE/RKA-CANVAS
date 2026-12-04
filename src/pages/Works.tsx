@@ -3,14 +3,12 @@ import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import { ResponsiveImage } from '@/components/ui/responsive-image';
 import projectsData from '@/data/projects.json';
-import { Project } from '@/data/types';
+import categoriesData from '@/data/categories.json';
+import { Category, Project } from '@/data/types';
 
 const categories = [
   { name: 'All', slug: 'all' },
-  { name: 'Houses', slug: 'houses' },
-  { name: 'Offices', slug: 'offices' },
-  { name: 'Apartments & Housing', slug: 'apartments' },
-  { name: 'Master Plans', slug: 'masterplans' }
+  ...(categoriesData as Category[]).map(c => ({ name: c.label, slug: c.slug }))
 ];
 
 const Works = () => {
@@ -58,7 +56,7 @@ const Works = () => {
           {/* Projects Monograph Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project) => {
-              const canonicalUrl = `/works/${project.categorySlug}/${project.id}`;
+              const canonicalUrl = `/projects/${project.id}`;
               return (
                 <Link
                   key={project.id}

@@ -7,7 +7,7 @@ import projectsData from '@/data/projects.json';
 import { Project, ProjectImage } from '@/data/types';
 
 export const ProjectDetail = () => {
-  const { id, category } = useParams<{ id: string; category?: string }>();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);

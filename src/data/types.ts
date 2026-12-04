@@ -7,6 +7,14 @@ export interface ProjectImage {
   orientation: 'landscape' | 'portrait' | 'square';
 }
 
+export interface Category {
+  slug: string;
+  label: string;
+  heading: string;
+  intro: string;
+  order: number;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -19,7 +27,6 @@ export interface Project {
   status: string;
   year: string;
   featured: boolean;
-  folderName: string;
   description: string;
   heroImage: string;
   heroImageFallback: string;

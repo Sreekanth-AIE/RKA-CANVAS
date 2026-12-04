@@ -12,7 +12,6 @@
 
 # Single-page app: every URL that isn't a real file is served by index.html,
 # and React Router shows the right page (or the 404 page).
-# Future URL changes (e.g. new category slugs) go ABOVE this rule as 301 redirects.
 [[redirects]]
   from = "/*"
   to = "/index.html"
