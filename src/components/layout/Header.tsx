@@ -72,7 +72,7 @@ const Header = () => {
               </button>
               
               {isWorksOpen && (
-                <div className="absolute top-full left-0 mt-2 bg-arch-background/80 backdrop-blur-xl backdrop-saturate-150 border border-arch-lines/10 shadow-md py-2 min-w-32 whitespace-nowrap animate-fade-in">
+                <div className="absolute top-full left-0 mt-2 liquid-glass rounded-2xl py-2 min-w-32 whitespace-nowrap animate-fade-in">
                   <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
                     All Projects
                   </Link>
@@ -101,15 +101,21 @@ const Header = () => {
         )}
       </div>
     </header>
-      {/* Mobile Menu Overlay: outside <header> so it covers the whole screen.
-          Frosted glass: semi-transparent background + backdrop blur. */}
+      {/* Mobile menu: a floating "liquid glass" panel (see .liquid-glass in index.css).
+          Outside <header> so it can sit over the page. Tapping outside the panel closes it. */}
       {isMobile && (
-        <div 
-          className={`fixed inset-0 z-40 bg-arch-background/70 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ${
+        <div
+          className={`fixed inset-0 z-40 transition-opacity duration-300 ${
             isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
+          onClick={() => setIsMenuOpen(false)}
         >
-          <div className="flex flex-col items-center justify-center h-full gap-6 pt-16">
+          <div
+            className={`liquid-glass absolute top-[72px] left-3 right-3 rounded-[28px] flex flex-col items-center gap-6 py-10 transition-transform duration-300 ${
+              isMenuOpen ? 'scale-100 translate-y-0' : 'scale-95 -translate-y-2'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <Link to="/" className={`text-lg uppercase ${isActive('/') ? 'font-medium' : ''}`}>
               Home
             </Link>

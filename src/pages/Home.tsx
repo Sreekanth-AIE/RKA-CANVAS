@@ -39,7 +39,7 @@ const Home = () => {
               to="/works" 
               className="mt-4 md:mt-0 flex items-center gap-2 text-xs uppercase tracking-widest text-arch-medium hover:text-arch-dark group"
             >
-              View all 15 projects 
+              View all {(projectsData as Project[]).length} projects 
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
