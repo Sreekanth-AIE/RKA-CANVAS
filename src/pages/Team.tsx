@@ -1,5 +1,6 @@
 import React from 'react';
 import Layout from '@/components/layout/Layout';
+import { assetUrl } from '@/lib/asset-url';
 import teamData from '@/data/team.json';
 import { TeamData } from '@/data/types';
 import { User } from 'lucide-react';
@@ -32,7 +33,7 @@ const Team = () => {
                   <div className="relative aspect-[3/4] bg-arch-lines/10 overflow-hidden mb-6 flex items-center justify-center">
                     {!isPlaceholderImage ? (
                       <img 
-                        src={member.image} 
+                        src={assetUrl(member.image)} 
                         alt={member.name} 
                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                       />

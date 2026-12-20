@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import { ResponsiveImage } from '@/components/ui/responsive-image';
+import { assetUrl } from '@/lib/asset-url';
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import projectsData from '@/data/projects.json';
 import { Project, ProjectImage } from '@/data/types';
@@ -208,7 +209,7 @@ export const ProjectDetail = () => {
           {/* Main Uncropped Image View */}
           <div className="relative flex-1 flex items-center justify-center overflow-hidden my-4">
             <img
-              src={project.images[activeLightboxIndex].src}
+              src={assetUrl(project.images[activeLightboxIndex].src)}
               alt={`${project.title} - Preview`}
               className="max-h-[82vh] max-w-[92vw] object-contain transition-opacity duration-300"
             />

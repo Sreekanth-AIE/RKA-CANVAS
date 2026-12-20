@@ -9,7 +9,7 @@ const defaultShowcaseImages = [
   '/projects/kse-farm-house/picture-2.webp',
   '/projects/prana/picture-2.webp',
   '/projects/stonecraft-experience-centre/picture-2.webp',
-  '/projects/pratap-reddy-residence/picture-2.webp'
+  '/projects/mr-pratap-reddy-residence/picture-2.webp'
 ];
 
 const Instagram = () => {
