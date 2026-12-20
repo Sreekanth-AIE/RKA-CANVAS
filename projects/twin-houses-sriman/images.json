@@ -1,0 +1,18 @@
+[
+  {
+    "filename": "picture-1.webp",
+    "fallback": "picture-1.jpg",
+    "width": 732,
+    "height": 857,
+    "aspectRatio": 0.854,
+    "orientation": "square"
+  },
+  {
+    "filename": "picture-2.webp",
+    "fallback": "picture-2.jpg",
+    "width": 1513,
+    "height": 855,
+    "aspectRatio": 1.77,
+    "orientation": "landscape"
+  }
+]
