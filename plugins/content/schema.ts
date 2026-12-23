@@ -27,10 +27,11 @@ export const homeFile = z.strictObject({
 
 export const aboutFile = z.strictObject({
   heading: text,
-  tagline: text,
-  disciplines: text,
+  photo: text,
   sections: z.array(z.strictObject({ title: text, text, photo: text })),
   quote: text,
+  team_heading: text,
+  team_text: text,
   body: body.max(0, 'this file has no text part'),
 });
 
@@ -66,8 +67,10 @@ export const categoriesFile = z.strictObject({
       z.strictObject({
         slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use lowercase words joined by hyphens'),
         label: text,
-        heading: text,
+        short: text,
+        photo: text,
         intro: text,
+        questions: z.array(z.strictObject({ question: text, answer: text })),
       }),
     )
     .min(1),

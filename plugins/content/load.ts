@@ -58,6 +58,8 @@ export function loadContent(root: string): schema.Content {
   const instagram = read('instagram.md', schema.instagramFile);
   const categories = read('categories.md', schema.categoriesFile)?.categories ?? [];
 
+  categories.forEach(category => checkPhoto('categories.md', category.photo));
+  if (about) checkPhoto('about.md', about.photo);
   about?.sections.forEach(section => checkPhoto('about.md', section.photo));
   team?.members.forEach(member => checkPhoto('team.md', member.photo));
   instagram?.posts.forEach(post => checkPhoto('instagram.md', post.photo));

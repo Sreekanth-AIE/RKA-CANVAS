@@ -29,7 +29,7 @@ All text and project data are Markdown files in `content/`. Save a file while `n
 | `site.md` | Firm name, email, phone, address, office hours, Instagram link |
 | `home.md` | Slideshow and the philosophy text |
 | `about.md`, `team.md`, `works.md`, `contact.md`, `instagram.md` | The texts of that page |
-| `categories.md` | Project categories, in menu order |
+| `categories.md` | Project categories in menu order, with their photo and explanations |
 | `projects/*.md` | One file per project |
 
 Each file has its fields between two `---` lines. Text below the second `---` is normal paragraphs, separated by an empty line.

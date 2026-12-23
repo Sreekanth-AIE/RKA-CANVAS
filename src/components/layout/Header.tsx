@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { categories, site } from 'virtual:content';
@@ -31,6 +31,12 @@ const Header = () => {
       document.removeEventListener('keydown', closeOnEscape);
     };
   }, [isWorksOpen]);
+
+  // With a mouse the Works list opens when pointing at it, and a click on the word opens the Works page.
+  // A finger can't point, so there the first tap opens the list and the list leads to the page.
+  const pointAtWorks = (e: ReactPointerEvent, open: boolean) => {
+    if (e.pointerType === 'mouse') setIsWorksOpen(open);
+  };
 
   // The page behind the open phone menu doesn't scroll
   useEffect(() => {
@@ -80,25 +86,43 @@ const Header = () => {
           </Link>
           
           {/* Works Dropdown */}
-          <div className="relative" data-works-menu>
-            <button
+          <div
+            className="relative"
+            data-works-menu
+            onPointerEnter={e => pointAtWorks(e, true)}
+            onPointerLeave={e => pointAtWorks(e, false)}
+          >
+            <Link
+              to="/works"
               className={`menu-link text-sm uppercase flex items-center gap-1 ${(location.pathname.startsWith('/works') || location.pathname.startsWith('/projects')) ? 'active' : ''}`}
-              onClick={() => setIsWorksOpen(!isWorksOpen)}
+              onClick={e => {
+                if ((e.nativeEvent as PointerEvent).pointerType !== 'touch') return;
+                e.preventDefault();
+                setIsWorksOpen(!isWorksOpen);
+              }}
+              onKeyDown={e => {
+                if (e.key !== 'ArrowDown') return;
+                e.preventDefault();
+                setIsWorksOpen(true);
+              }}
               aria-expanded={isWorksOpen}
             >
               Works <ChevronDown size={14} className={`transition-transform duration-300 ${isWorksOpen ? 'rotate-180' : ''}`} />
-            </button>
+            </Link>
             
             {isWorksOpen && (
-              <div className="absolute top-full left-0 mt-2 bg-arch-background border border-arch-lines/10 shadow-md py-2 min-w-32 whitespace-nowrap animate-fade-in">
-                <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
-                  View works
-                </Link>
-                {categories.map(c => (
-                  <Link key={c.slug} to={`/works/${c.slug}`} className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
-                    {c.label}
+              // The space above the list belongs to it, so the list stays open while the mouse crosses it.
+              <div className="absolute top-full left-0 pt-2 animate-fade-in">
+                <div className="bg-arch-background border border-arch-lines/10 shadow-md py-2 whitespace-nowrap">
+                  <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
+                    View works
                   </Link>
-                ))}
+                  {categories.map(c => (
+                    <Link key={c.slug} to={`/works/${c.slug}`} className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>
