@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import LogoIntro from '@/components/LogoIntro';
 import Home from './pages/Home';
 import About from './pages/About';
 import Works from './pages/Works';
@@ -36,6 +37,7 @@ const App = () => (
       <Route path="/instagram" element={<Instagram />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <LogoIntro />
   </BrowserRouter>
 );
 

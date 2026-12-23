@@ -10,7 +10,7 @@ const Footer = () => (
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="space-y-4">
-          <Logo className="h-8 w-auto" />
+          <Logo height={32} />
           <h3 className="text-xl font-light mb-4">{site.name}</h3>
           <p className="flex items-center gap-2 text-arch-medium text-sm">
             <Mail size={16} />

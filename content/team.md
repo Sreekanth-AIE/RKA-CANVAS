@@ -3,7 +3,7 @@ heading: Our Team
 
 # A value in [square brackets] is a placeholder: replace it when the real one arrives.
 members:
-  - name: Ar. Ravi Kumar Kumbham
+  - name: Ravi Kumar Kumbham
     role: Principal Architect & Founder
     bio: An alumnus of JNAFAU who graduated with distinction, with over a decade and a half of multidisciplinary expertise spanning architecture, interiors, landscape, and urban design.
     photo: "[founder photo]"

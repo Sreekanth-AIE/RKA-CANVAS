@@ -46,7 +46,8 @@ const Header = () => {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" aria-label={site.name} className="z-50 flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-4">
-          <Logo className="h-4 lg:h-6 w-auto self-start lg:self-auto" />
+          <Logo height={16} className="lg:hidden" />
+          <Logo height={24} className="hidden lg:block" />
           <span className="text-xs lg:text-lg tracking-wide whitespace-nowrap leading-none">
             <span className="font-semibold">Ravi Kumbham</span> <span className="font-light">Architects</span>
           </span>
@@ -89,7 +90,7 @@ const Header = () => {
             </button>
             
             {isWorksOpen && (
-              <div className="absolute top-full left-0 mt-2 liquid-glass rounded-2xl py-2 min-w-32 whitespace-nowrap animate-fade-in">
+              <div className="absolute top-full left-0 mt-2 bg-arch-background border border-arch-lines/10 shadow-md py-2 min-w-32 whitespace-nowrap animate-fade-in">
                 <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
                   View works
                 </Link>

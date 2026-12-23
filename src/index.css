@@ -123,3 +123,9 @@
     @apply text-arch-dark;
   }
 }
+
+/* The logo writing itself (Logo.tsx): each stroke is uncovered in the direction of the pen. */
+@keyframes write-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes write-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes write-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes write-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
