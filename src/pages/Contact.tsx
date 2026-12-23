@@ -10,13 +10,13 @@ const inputClass =
 const detailClass = 'text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono';
 
 const fields = [
-  { name: 'name', label: 'Full Name', type: 'text' },
-  { name: 'email', label: 'Email Address', type: 'email' },
+  { name: 'name', label: 'Name', type: 'text' },
+  { name: 'email', label: 'Email', type: 'email' },
   {
     name: 'subject',
-    label: 'Project Typology / Subject',
+    label: 'What would you like to build?',
     type: 'text',
-    placeholder: 'e.g. Residential Villa, Master Plan, Experience Centre',
+    placeholder: 'e.g. a house, a farmhouse, an office, a villa community',
   },
 ];
 
@@ -35,7 +35,7 @@ const Contact = () => {
     <Layout>
       <section className="pt-8 md:pt-12 pb-24">
         <div className="container mx-auto px-4 max-w-5xl">
-          <PageHeader kicker={contact.kicker} heading={contact.heading} intro={contact.body} />
+          <PageHeader heading={contact.heading} intro={contact.body} />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
@@ -61,14 +61,14 @@ const Contact = () => {
                     </div>
                   ))}
                   <div>
-                    <label htmlFor="message" className={labelClass}>Project Overview</label>
+                    <label htmlFor="message" className={labelClass}>Your message</label>
                     <textarea id="message" name="message" rows={5} required className={inputClass} />
                   </div>
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center h-10 px-8 bg-arch-dark text-white hover:bg-black dark:text-arch-background dark:hover:bg-white uppercase text-xs tracking-widest font-medium transition-colors"
                   >
-                    Send Inquiry
+                    Send
                   </button>
                 </form>
               )}
@@ -98,7 +98,7 @@ const Contact = () => {
                 <div className="flex items-start gap-4">
                   <MapPin size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className={detailClass}>Office Address</h3>
+                    <h3 className={detailClass}>Address</h3>
                     <address className="not-italic text-arch-dark leading-relaxed font-light">
                       {site.address.map(line => (
                         <div key={line}>{line}</div>
@@ -108,7 +108,7 @@ const Contact = () => {
                 </div>
 
                 <div className="pt-4 border-t border-arch-lines/15">
-                  <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-3 font-mono">Office Hours</h3>
+                  <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-3 font-mono">Opening hours</h3>
                   <dl className="grid grid-cols-2 gap-2 text-xs text-arch-dark font-light">
                     {site.hours.map(({ days, time }) => (
                       <div key={days} className="contents">

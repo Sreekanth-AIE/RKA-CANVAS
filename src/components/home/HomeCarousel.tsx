@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { home } from 'virtual:content';
@@ -8,9 +8,8 @@ const HomeCarousel = () => {
   const { slides } = home;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [touchStart, setTouchStart] = useState(0);
-  const [touchEnd, setTouchEnd] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const dragStart = useRef<number | null>(null);
+  const dragged = useRef(false);
   const resumeTimer = useRef<ReturnType<typeof setTimeout>>();
 
   const slideDuration = 6000; // 6 seconds per slide
@@ -36,26 +35,36 @@ const HomeCarousel = () => {
 
   useEffect(() => () => clearTimeout(resumeTimer.current), []);
 
-  const handleTouchStart = (e: TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX);
+  // Drag left or right with a finger or the mouse to change the slide.
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStart.current = e.clientX;
+    dragged.current = false;
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStart.current === null || dragged.current || Math.abs(e.clientX - dragStart.current) < 10) return;
+    dragged.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
     pause();
-    setIsDragging(true);
   };
-  
-  const handleTouchMove = (e: TouchEvent) => {
-    if (isDragging) {
-      setTouchEnd(e.targetTouches[0].clientX);
+
+  const handlePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStart.current !== null && dragged.current) {
+      const distance = e.clientX - dragStart.current;
+      if (e.type === 'pointerup' && distance < -50) nextSlide();
+      if (e.type === 'pointerup' && distance > 50) prevSlide();
+      pauseThenResume();
     }
+    dragStart.current = null;
   };
-  
-  const handleTouchEnd = () => {
-    setIsDragging(false);
-    pauseThenResume();
-    if (!touchEnd) return;
-    if (touchStart - touchEnd > 50) nextSlide();
-    else if (touchEnd - touchStart > 50) prevSlide();
-    setTouchStart(0);
-    setTouchEnd(0);
+
+  // Letting go of a drag on top of a link or button shouldn't also click it.
+  const cancelClickAfterDrag = (e: MouseEvent) => {
+    if (!dragged.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragged.current = false;
   };
 
   useEffect(() => {
@@ -66,10 +75,13 @@ const HomeCarousel = () => {
 
   return (
     <div
-      className="relative w-full h-[65vh] md:h-[80vh] overflow-hidden bg-black select-none"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
+      className="relative w-full h-[65vh] md:h-[80vh] overflow-hidden bg-black select-none touch-pan-y cursor-grab active:cursor-grabbing"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onClickCapture={cancelClickAfterDrag}
+      onDragStart={e => e.preventDefault()}
     >
       {slides.map((slide, index) => {
         const isActive = currentIndex === index;
@@ -83,9 +95,9 @@ const HomeCarousel = () => {
             {/* Background Image */}
             <div className="absolute inset-0">
               <ResponsiveImage
-                src={slide.photo}
+                src={slide.photo.src}
                 sizes="100vw"
-                alt={slide.headline}
+                alt={slide.photo.alt}
                 priority={index === 0}
                 className="w-full h-full object-cover brightness-[0.82]"
               />
@@ -95,9 +107,6 @@ const HomeCarousel = () => {
             {/* Slide Content */}
             <div className="absolute inset-0 flex items-end justify-start p-8 md:p-16 pb-16 md:pb-20">
               <div className="max-w-2xl text-white">
-                <span className="text-[11px] md:text-xs uppercase tracking-widest text-white/70 block mb-2 font-mono">
-                  Featured Architecture
-                </span>
                 <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-3 text-white">
                   {slide.headline}
                 </h2>
@@ -108,7 +117,7 @@ const HomeCarousel = () => {
                   to={`/projects/${slide.projectId}`}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white border-b border-white/60 pb-1 hover:border-white transition-colors"
                 >
-                  Explore Project <ArrowRight size={14} />
+                  View project <ArrowRight size={14} />
                 </Link>
               </div>
             </div>

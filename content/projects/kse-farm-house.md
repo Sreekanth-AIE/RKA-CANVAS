@@ -11,14 +11,22 @@ scope: Architecture & Landscape Design
 status: Completed
 year: "[e.g. 2022]"
 photos:
-  - picture-1.webp
-  - picture-2.webp
-  - picture-3.webp
-  - picture-4.webp
-  - picture-5.webp
-  - picture-6.webp
-  - picture-7.webp
-  - picture-8.webp
+  - file: kse-farm-house-courtyard-tree.webp
+    alt: Open courtyard with a tree, wooden columns and a deep red floor
+  - file: kse-farm-house-entrance-porch.webp
+    alt: Entrance porch with stone columns, white timber roof and cobbled forecourt
+  - file: kse-farm-house-carved-doors.webp
+    alt: Carved blue-green wooden doors along the red-floored verandah
+  - file: kse-farm-house-courtyard-verandah.webp
+    alt: Verandah with turned wooden columns beside the courtyard
+  - file: kse-farm-house-courtyard-corner.webp
+    alt: Courtyard seen between wooden columns under clay-tile roofs
+  - file: kse-farm-house-sitting-room.webp
+    alt: Sitting room with a yellow floor and timber beams
+  - file: kse-farm-house-pool-front.webp
+    alt: House with clay-tile roofs seen across the swimming pool
+  - file: kse-farm-house-pool-garden.webp
+    alt: Swimming pool with the verandah and trees behind it
 ---
 
 Bespoke private farmhouse retreat set in Turkapally, blending contemporary pavilion architecture with native greenery.

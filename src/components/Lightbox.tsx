@@ -55,7 +55,7 @@ const Lightbox = ({ project, index, onChange, onClose }: LightboxProps) => {
       <div className="relative flex-1 flex items-center justify-center overflow-hidden my-4" onClick={closeOnBackground}>
         <img
           src={assetUrl(photos[index].src)}
-          alt={`${project.title} - Photo ${index + 1}`}
+          alt={photos[index].alt}
           className="max-h-[82vh] max-w-[92vw] object-contain transition-opacity duration-300"
         />
         {photos.length > 1 && (

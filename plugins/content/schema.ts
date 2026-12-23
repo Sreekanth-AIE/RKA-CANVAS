@@ -26,17 +26,15 @@ export const homeFile = z.strictObject({
 });
 
 export const aboutFile = z.strictObject({
-  kicker: text,
   heading: text,
   tagline: text,
   disciplines: text,
-  sections: z.array(z.strictObject({ kicker: text, title: text, text, photo: text })),
+  sections: z.array(z.strictObject({ title: text, text, photo: text })),
   quote: text,
   body: body.max(0, 'this file has no text part'),
 });
 
 export const teamFile = z.strictObject({
-  kicker: text,
   heading: text,
   members: z.array(z.strictObject({ name: text, role: text, bio: text, photo: text })),
   body: intro,
@@ -45,7 +43,6 @@ export const teamFile = z.strictObject({
 export const worksFile = z.strictObject({ heading: text, body: intro });
 
 export const contactFile = z.strictObject({
-  kicker: text,
   heading: text,
   form_heading: text,
   form_intro: text,
@@ -56,7 +53,6 @@ export const contactFile = z.strictObject({
 });
 
 export const instagramFile = z.strictObject({
-  kicker: text,
   heading: text,
   posts: z.array(
     z.strictObject({ url: z.string().url(), caption: text, photo: text, likes: z.number(), comments: z.number() }),
@@ -90,12 +86,14 @@ export const projectFile = z.strictObject({
   scope: text,
   status: text,
   year: z.coerce.string(),
-  photos: z.array(text),
+  photos: z.array(z.strictObject({ file: text, alt: text })),
   body: intro,
 });
 
 export interface Photo {
   src: string;
+  /** What the photo shows, for search engines and people who can't see it. */
+  alt: string;
   width: number;
   height: number;
 }
@@ -111,7 +109,7 @@ export type Project = Omit<z.infer<typeof projectFile>, 'order' | 'show' | 'cate
 
 export interface Slide {
   projectId: string;
-  photo: string;
+  photo: Photo;
   headline: string;
   tagline: string;
 }

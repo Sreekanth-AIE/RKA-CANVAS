@@ -9,7 +9,7 @@ const Team = () => (
   <Layout>
     <section className="pt-8 md:pt-12 pb-24">
       <div className="container mx-auto px-4 max-w-5xl">
-        <PageHeader kicker={team.kicker} heading={team.heading} intro={team.body} />
+        <PageHeader heading={team.heading} intro={team.body} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {team.members.map(member => (

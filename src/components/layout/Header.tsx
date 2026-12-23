@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { categories } from 'virtual:content';
+import { categories, site } from 'virtual:content';
+import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 
 const Header = () => {
@@ -44,10 +45,11 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-arch-background/90 backdrop-blur-sm border-b border-arch-lines/10">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="z-50">
-          <div className="font-medium text-base sm:text-lg lg:text-xl tracking-wide whitespace-nowrap">
+        <Link to="/" aria-label={site.name} className="z-50 flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-4">
+          <Logo className="h-4 lg:h-6 w-auto self-start lg:self-auto" />
+          <span className="text-xs lg:text-lg tracking-wide whitespace-nowrap leading-none">
             <span className="font-semibold">Ravi Kumbham</span> <span className="font-light">Architects</span>
-          </div>
+          </span>
         </Link>
         
         {/* Mobile Menu Button */}
@@ -89,7 +91,7 @@ const Header = () => {
             {isWorksOpen && (
               <div className="absolute top-full left-0 mt-2 liquid-glass rounded-2xl py-2 min-w-32 whitespace-nowrap animate-fade-in">
                 <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
-                  All Projects
+                  View works
                 </Link>
                 {categories.map(c => (
                   <Link key={c.slug} to={`/works/${c.slug}`} className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
@@ -149,7 +151,7 @@ const Header = () => {
             {isWorksOpen && (
               <div className="flex flex-col items-center mt-3 space-y-3 animate-fade-in">
                 <Link to="/works" className="text-base">
-                  All Projects
+                  View works
                 </Link>
                 {categories.map(c => (
                   <Link key={c.slug} to={`/works/${c.slug}`} className="text-base">

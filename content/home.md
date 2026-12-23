@@ -1,20 +1,20 @@
 ---
 slides:
   - project: PRANA
-    headline: PRANA Ecological Sanctuary
-    tagline: Harmonizing contemporary master planning with native Miyawaki forests
+    headline: PRANA
+    tagline: A master plan with gardens, water and a Miyawaki forest
   - project: Stonecraft Experience Centre
     headline: Stonecraft Experience Centre
-    tagline: Crafting high-performance international office environments
+    tagline: Round buildings of steel, glass and brick in Kokapet
   - project: KSE Farm House
     headline: KSE Farm House
-    tagline: Minimalist pavilions embedded within the Turkapally countryside
+    tagline: A courtyard house with clay-tile roofs in Turkapally
   - project: Mr. Pratap Reddy’s Residence
-    headline: Pratap Reddy Residence
-    tagline: Bespoke luxury residences anchored by sculptural architectural forms
-approach_heading: Architecture of Restraint and Context
+    headline: Mr. Pratap Reddy’s Residence
+    tagline: A house of brick, timber and water in Tukkuguda
+approach_heading: Land, light and breeze
 ---
 
-At Ravi Kumbham Architects, architecture is not an imposition on nature; it is a sensitive dialogue with landscape, light, and material honesty.
+We start with the place: how the sun moves across it, where the breeze comes from, and what already grows there.
 
-From expansive lakefront residences to dense ecological master plans, our work synthesizes contemporary spatial rigor with regional vernacular craftsmanship.
+From a single house to a large layout with its own forest, we plan rooms, gardens and water together.

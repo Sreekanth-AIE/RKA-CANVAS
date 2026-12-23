@@ -56,18 +56,18 @@ const ProjectDetail = () => {
             >
               <ResponsiveImage
                 src={cover.src}
-                alt={project.title}
+                alt={cover.alt}
                 priority
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
               />
               <span className="absolute bottom-4 right-4 bg-black/60 text-white text-xs px-3 py-1.5 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                Click to Expand
+                View larger
               </span>
             </button>
           </section>
 
           <section className="mb-20 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            <h2 className="text-xs uppercase tracking-widest text-arch-medium">Design Intent</h2>
+            <h2 className="text-xs uppercase tracking-widest text-arch-medium">About this project</h2>
             <div className="md:col-span-2 space-y-4">
               {project.body.map(paragraph => (
                 <p key={paragraph} className="text-base md:text-lg text-arch-dark/90 leading-relaxed font-light">
@@ -80,7 +80,7 @@ const ProjectDetail = () => {
           {/* Gallery photos are always in full colour. */}
           {gallery.length > 0 && (
             <section className="mb-20">
-              <h2 className="text-xs uppercase tracking-widest text-arch-medium mb-8">Visual Monograph</h2>
+              <h2 className="text-xs uppercase tracking-widest text-arch-medium mb-8">Photos</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                 {gallery.map((photo, i) => {
                   const isPortrait = photo.width / photo.height < 0.85;
@@ -95,7 +95,7 @@ const ProjectDetail = () => {
                     >
                       <ResponsiveImage
                         src={photo.src}
-                        alt={`${project.title} - Photo ${i + 2}`}
+                        alt={photo.alt}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
                       />
                     </button>
@@ -116,7 +116,7 @@ const ProjectDetail = () => {
               to="/works"
               className="text-sm uppercase tracking-wider text-arch-medium hover:text-arch-dark transition-colors"
             >
-              All Works
+              Works
             </Link>
           </div>
         </div>

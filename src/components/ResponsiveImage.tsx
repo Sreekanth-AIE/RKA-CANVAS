@@ -7,10 +7,15 @@ interface ResponsiveImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   priority?: boolean;
 }
 
-const WIDTHS = [400, 800, 1200, 1600];
+// Netlify resizes photos on the fly. The GitHub Pages previews can't, so they are published with ready-made
+// smaller copies and built with VITE_PHOTO_SIZES=files. While developing, the original file is used.
+const readyMade = import.meta.env.VITE_PHOTO_SIZES === 'files';
+const WIDTHS = readyMade ? [800, 1600] : [400, 800, 1200, 1600, 2400];
 
-// Netlify resizes photos on the fly. Not available while developing or on static hosts like GitHub Pages.
-const useNetlifyCdn = !import.meta.env.DEV && import.meta.env.VITE_DISABLE_NETLIFY_CDN !== 'true';
+const resized = (src: string, width: number) =>
+  readyMade
+    ? assetUrl(src.replace('.webp', `-${width}.webp`))
+    : `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp&q=80`;
 
 const ResponsiveImage = ({
   src,
@@ -23,8 +28,8 @@ const ResponsiveImage = ({
   const [showOriginal, setShowOriginal] = useState(false);
 
   const srcSet =
-    useNetlifyCdn && !showOriginal && src.startsWith('/projects/')
-      ? WIDTHS.map(w => `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&fm=webp&q=80 ${w}w`).join(', ')
+    !import.meta.env.DEV && !showOriginal && src.startsWith('/projects/')
+      ? WIDTHS.map(w => `${resized(src, w)} ${w}w`).join(', ')
       : undefined;
 
   return (

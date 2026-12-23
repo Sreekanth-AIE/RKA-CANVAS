@@ -11,17 +11,28 @@ scope: Architecture & Landscape
 status: Completed
 year: "[e.g. 2023]"
 photos:
-  - picture-1.webp
-  - picture-2.webp
-  - picture-3.webp
-  - picture-4.webp
-  - picture-5.webp
-  - picture-6.webp
-  - picture-7.webp
-  - picture-8.webp
-  - picture-9.webp
-  - picture-10.webp
-  - picture-11.webp
+  - file: mr-karnati-srinivas-residence-clay-tile-roofs.webp
+    alt: Pitched clay-tile roofs and stone walls above a grass field
+  - file: mr-karnati-srinivas-residence-entrance-garden.webp
+    alt: Entrance garden with palms, pots and stone steps
+  - file: mr-karnati-srinivas-residence-front-lawn.webp
+    alt: Lawn and stone path in front of the low tiled roofs
+  - file: mr-karnati-srinivas-residence-garden-door.webp
+    alt: Stepping stones leading to a glazed door under a small balcony
+  - file: mr-karnati-srinivas-residence-living-hall-stair.webp
+    alt: Living hall with a stone wall, slatted timber ceiling and open stair
+  - file: mr-karnati-srinivas-residence-carved-column.webp
+    alt: Carved wooden column and sideboards under a ceiling with round clay inserts
+  - file: mr-karnati-srinivas-residence-bedroom-clay-ceiling.webp
+    alt: Bedroom with round clay inserts in the ceiling, a stone wall and a timber floor
+  - file: mr-karnati-srinivas-residence-hanging-stair.webp
+    alt: Timber stair with small patterned panels beside a stone wall
+  - file: mr-karnati-srinivas-residence-sitting-room.webp
+    alt: Sitting room with a sloping timber ceiling and garden views
+  - file: mr-karnati-srinivas-residence-double-height-hall.webp
+    alt: Double-height hall with tall windows and a clay-insert ceiling
+  - file: mr-karnati-srinivas-residence-frangipani-court.webp
+    alt: Small walled court with a flowering frangipani tree and a stone bench
 ---
 
 Expansive luxury villa designed with volumetric massing, shaded verandahs, and integrated landscape courts.

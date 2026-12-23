@@ -78,11 +78,11 @@ export function loadContent(root: string): schema.Content {
       problems.push(`${file}: category "${data.category}" is not in categories.md. Use one of: ${categories.map(c => c.slug).join(', ')}.`);
     }
 
-    const { order, show, photos: fileNames, ...fields } = data;
+    const { order, show, photos: photoList, ...fields } = data;
     if (!show) continue;
-    if (fileNames.length === 0) problems.push(`${file}: has no photos. Add some, or write "show: false".`);
+    if (photoList.length === 0) problems.push(`${file}: has no photos. Add some, or write "show: false".`);
 
-    const photos = fileNames.flatMap(fileName => {
+    const photos = photoList.flatMap(({ file: fileName, alt }) => {
       const src = `/projects/${id}/${fileName}`;
       const photoPath = path.join(publicDir, src);
       if (!fs.existsSync(photoPath)) {
@@ -90,7 +90,7 @@ export function loadContent(root: string): schema.Content {
         return [];
       }
       const { width, height } = imageSize(fs.readFileSync(photoPath));
-      return [{ src, width, height }];
+      return [{ src, alt, width, height }];
     });
     if (category) ordered.push({ order, project: { ...fields, id, category, photos } });
   }
@@ -98,10 +98,8 @@ export function loadContent(root: string): schema.Content {
 
   const slides = (home?.slides ?? []).flatMap(slide => {
     const project = projects.find(p => p.id === makeProjectId(slide.project));
-    if (project) {
-      const photo = project.photos[0]?.src ?? '';
-      return [{ projectId: project.id, photo, headline: slide.headline, tagline: slide.tagline }];
-    }
+    const photo = project?.photos[0];
+    if (project && photo) return [{ projectId: project.id, photo, headline: slide.headline, tagline: slide.tagline }];
     problems.push(`home.md: slide project "${slide.project}" is not the title of a shown project.`);
     return [];
   });

@@ -40,7 +40,7 @@ If something is wrong (a photo that doesn't exist, a misspelt field, an unknown 
 ### Projects
 
 - **Web address**: made from the `title`, so nobody types IDs. "Mr. A.V. Reddy’s Residence" → `/projects/mr-av-reddy-residence`. The project's photo folder has the same name: `public/projects/mr-av-reddy-residence/`. Changing a title changes both, so rename the folder too. Rules: `plugins/content/project-id.ts`.
-- **`photos`**: file names in display order. The first one is the cover.
+- **`photos`**: in display order; the first one is the cover. `file` is the file name, `alt` says in a few words what the photo shows (for Google and for people who can't see it).
 - **`order`**: position in the project lists.
 - **`featured: true`** shows the project on the home page. **`show: false`** keeps it off the site.
 - **`category`**: a `slug` from `categories.md`.

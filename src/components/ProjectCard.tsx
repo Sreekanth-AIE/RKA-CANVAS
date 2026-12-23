@@ -17,7 +17,7 @@ const ProjectCard = ({ project, badge, detail }: ProjectCardProps) => (
     <div className="relative aspect-[4/3] overflow-hidden bg-arch-lines/10 mb-4">
       <ResponsiveImage
         src={project.photos[0].src}
-        alt={project.title}
+        alt={project.photos[0].alt}
         className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500 ease-out"
       />
       <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur-sm text-[10px] uppercase tracking-widest px-2 py-1 text-arch-dark">

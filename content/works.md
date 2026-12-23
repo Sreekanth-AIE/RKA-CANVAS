@@ -1,5 +1,5 @@
 ---
-heading: Selected Works
+heading: Works
 ---
 
-An architectural monograph of bespoke residences, contemporary workspaces, group housing, and ecological master plans crafted across Telangana.
+Houses, housing communities, workplaces and large site layouts in and around Hyderabad.

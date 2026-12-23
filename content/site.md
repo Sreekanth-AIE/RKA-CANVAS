@@ -18,5 +18,5 @@ hours:
 
 instagram_handle: "@ravikumbham_architects"
 instagram_url: https://www.instagram.com/ravikumbham_architects/
-footer_note: for ongoing construction monographs, spatial studies, and ecological master planning updates across Telangana.
+footer_note: for photos of our projects and work on site.
 ---

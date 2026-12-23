@@ -1,5 +1,4 @@
 ---
-kicker: The Atelier
 heading: Our Team
 
 # A value in [square brackets] is a placeholder: replace it when the real one arrives.
@@ -18,4 +17,4 @@ members:
     photo: "[photo]"
 ---
 
-Ravi Kumbham Architects brings together architects, master planners, and ecological designers dedicated to shaping the built environment with spatial rigor and environmental consciousness.
+The people behind our work.

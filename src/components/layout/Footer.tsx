@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
-import { categories, projects, site } from 'virtual:content';
+import { categories, site } from 'virtual:content';
+import Logo from '@/components/Logo';
 
 const linkClass = 'text-arch-medium hover:text-arch-dark';
 
@@ -9,6 +10,7 @@ const Footer = () => (
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="space-y-4">
+          <Logo className="h-8 w-auto" />
           <h3 className="text-xl font-light mb-4">{site.name}</h3>
           <p className="flex items-center gap-2 text-arch-medium text-sm">
             <Mail size={16} />
@@ -28,14 +30,13 @@ const Footer = () => (
           </div>
         </div>
 
-        <div>
-          <h3 className="text-xl font-light mb-4">Monograph Navigation</h3>
+        <nav aria-label="Footer">
           <div className="grid grid-cols-2 gap-2 text-sm">
             <div className="space-y-2">
-              <p><Link to="/" className={linkClass}>Home</Link></p>
-              <p><Link to="/about" className={linkClass}>About Practice</Link></p>
-              <p><Link to="/works" className={linkClass}>All Works ({projects.length})</Link></p>
+              <p><Link to="/about" className={linkClass}>About</Link></p>
+              <p><Link to="/works" className={linkClass}>Works</Link></p>
               <p><Link to="/team" className={linkClass}>Our Team</Link></p>
+              <p><Link to="/contact" className={linkClass}>Contact</Link></p>
             </div>
             <div className="space-y-2">
               {categories.map(c => (
@@ -43,15 +44,14 @@ const Footer = () => (
               ))}
             </div>
           </div>
-        </div>
+        </nav>
 
         <div>
-          <h3 className="text-xl font-light mb-4">Journal & Social</h3>
           <a
             href={site.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 mb-6 rounded-full border border-arch-lines/30 flex items-center justify-center hover:border-arch-dark transition-colors"
+            className="w-10 h-10 mb-4 rounded-full border border-arch-lines/30 flex items-center justify-center hover:border-arch-dark transition-colors"
             aria-label="Instagram"
           >
             <Instagram size={18} />
@@ -62,12 +62,8 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="mt-16 pt-6 border-t border-arch-lines/10 text-xs text-arch-medium flex flex-col md:flex-row justify-between gap-4 font-mono">
+      <div className="mt-16 pt-6 border-t border-arch-lines/10 text-xs text-arch-medium font-mono">
         <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-        <div className="flex gap-6">
-          <Link to="/works" className="hover:text-arch-dark">Portfolio</Link>
-          <Link to="/contact" className="hover:text-arch-dark">Contact Atelier</Link>
-        </div>
       </div>
     </div>
   </footer>

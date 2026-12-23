@@ -3,7 +3,7 @@ import { categories, projects, works } from 'virtual:content';
 import Layout from '@/components/layout/Layout';
 import ProjectCard from '@/components/ProjectCard';
 
-const filters = [{ slug: 'all', label: 'All' }, ...categories];
+const filters = [{ slug: 'all', label: 'Works' }, ...categories];
 
 const Works = () => {
   const [selected, setSelected] = useState('all');

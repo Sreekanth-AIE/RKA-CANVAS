@@ -11,12 +11,18 @@ scope: International Office & Experience Centre Design
 status: Completed
 year: "[e.g. 2023]"
 photos:
-  - picture-1.webp
-  - picture-2.webp
-  - picture-3.webp
-  - picture-4.webp
-  - picture-5.webp
-  - picture-6.webp
+  - file: stonecraft-experience-centre-sunset.webp
+    alt: Round building in silhouette at sunset, seen past a palm leaf
+  - file: stonecraft-experience-centre-round-hall.webp
+    alt: Round hall with upper galleries, a tree and a circle of sunlight
+  - file: stonecraft-experience-centre-tree-skylight.webp
+    alt: Tree growing under a round skylight
+  - file: stonecraft-experience-centre-aerial-construction.webp
+    alt: Two round buildings seen from above during construction
+  - file: stonecraft-experience-centre-brick-and-glass.webp
+    alt: Round glass building between brick walls, during construction
+  - file: stonecraft-experience-centre-two-pavilions.webp
+    alt: Two round glass buildings joined by brick walls, during construction
 ---
 
 Flagship commercial experience centre and international workspace highlighting biophilic materials and raw concrete finishes.

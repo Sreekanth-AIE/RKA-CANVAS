@@ -9,7 +9,7 @@ const About = () => (
   <Layout>
     <section className="pt-8 md:pt-12 pb-24">
       <div className="container mx-auto px-4 max-w-5xl">
-        <PageHeader kicker={about.kicker} heading={about.heading} intro={[about.tagline, about.disciplines]} />
+        <PageHeader heading={about.heading} intro={[about.tagline, about.disciplines]} />
 
         {about.sections.map((section, i) => {
           const photoFirst = i % 2 === 1;
@@ -19,9 +19,6 @@ const About = () => (
               className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20 pb-16 border-b border-arch-lines/15"
             >
               <div className={photoFirst ? 'md:order-2' : ''}>
-                <span className="text-xs uppercase tracking-widest text-arch-medium block mb-2 font-mono">
-                  {String(i + 1).padStart(2, '0')} / {section.kicker}
-                </span>
                 <h2 className="text-2xl md:text-3xl font-light mb-6 text-arch-dark">{section.title}</h2>
                 <p className="text-arch-dark/80 font-light leading-relaxed text-base md:text-lg">{section.text}</p>
               </div>

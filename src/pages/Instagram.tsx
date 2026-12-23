@@ -9,7 +9,6 @@ const Instagram = () => (
       <div className="container mx-auto px-4 max-w-5xl">
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 pb-8 border-b border-arch-lines/15 gap-6">
           <div>
-            <span className="text-xs uppercase tracking-widest text-arch-medium block mb-2 font-mono">{instagram.kicker}</span>
             <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-2">{instagram.heading}</h1>
             <p className="text-arch-medium text-sm font-light">{instagram.body[0]}</p>
           </div>
