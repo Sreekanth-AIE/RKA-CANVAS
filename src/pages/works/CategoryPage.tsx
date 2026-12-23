@@ -1,20 +1,17 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { categories, projects } from 'virtual:content';
 import Layout from '@/components/layout/Layout';
-import { ResponsiveImage } from '@/components/ui/responsive-image';
+import ProjectCard from '@/components/ProjectCard';
 import NotFound from '@/pages/NotFound';
-import projectsData from '@/data/projects.json';
-import categoriesData from '@/data/categories.json';
-import { Category, Project } from '@/data/types';
 
-// One page for every category (/works/:categorySlug). Categories come from the Excel "Categories" sheet.
+// One page for every category in content/categories.md (/works/<slug>).
 const CategoryPage = () => {
-  const { categorySlug } = useParams<{ categorySlug: string }>();
-  const category = (categoriesData as Category[]).find(c => c.slug === categorySlug);
+  const { categorySlug } = useParams();
+  const category = categories.find(c => c.slug === categorySlug);
 
   if (!category) return <NotFound />;
 
-  const projects = (projectsData as Project[]).filter(p => p.categorySlug === category.slug);
+  const shown = projects.filter(p => p.category.slug === category.slug);
 
   return (
     <Layout>
@@ -27,51 +24,17 @@ const CategoryPage = () => {
           </div>
 
           <div className="mb-12">
-            <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
-              {category.heading}
-            </h1>
-            {category.intro && (
-              <p className="text-arch-medium max-w-2xl font-light">{category.intro}</p>
-            )}
+            <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">{category.heading}</h1>
+            <p className="text-arch-medium max-w-2xl font-light">{category.intro}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
-              <Link
-                key={project.id}
-                to={`/projects/${project.id}`}
-                className="group block"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-arch-lines/10 mb-4">
-                  <ResponsiveImage
-                    src={project.heroImage}
-                    fallbackSrc={project.heroImageFallback}
-                    alt={project.title}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500 ease-out"
-                  />
-                  {project.subcategory && (
-                    <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur-sm text-[10px] uppercase tracking-widest px-2 py-1 text-arch-dark">
-                      {project.subcategory}
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between items-baseline gap-2">
-                    <h3 className="text-lg font-light text-arch-dark group-hover:underline underline-offset-4 tracking-tight">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <div className="flex justify-between text-xs text-arch-medium">
-                    <span>{project.location}</span>
-                    <span>{project.client}</span>
-                  </div>
-                </div>
-              </Link>
+            {shown.map(project => (
+              <ProjectCard key={project.id} project={project} badge={project.type} detail={project.client} />
             ))}
           </div>
 
-          {projects.length === 0 && (
+          {shown.length === 0 && (
             <p className="text-arch-medium font-light">Projects in this category will be added soon.</p>
           )}
         </div>

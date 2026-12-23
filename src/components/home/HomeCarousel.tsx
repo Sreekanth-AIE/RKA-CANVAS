@@ -1,20 +1,18 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { ResponsiveImage } from '@/components/ui/responsive-image';
-import homeData from '@/data/home.json';
-import { HeroSlide } from '@/data/types';
+import { home } from 'virtual:content';
+import ResponsiveImage from '@/components/ResponsiveImage';
 
 const HomeCarousel = () => {
-  const slides = (homeData.heroSlides || []) as HeroSlide[];
+  const { slides } = home;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const isMobile = useIsMobile();
-  
+  const resumeTimer = useRef<ReturnType<typeof setTimeout>>();
+
   const slideDuration = 6000; // 6 seconds per slide
 
   const nextSlide = useCallback(() => {
@@ -25,20 +23,26 @@ const HomeCarousel = () => {
     setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
+  const pause = () => {
+    clearTimeout(resumeTimer.current);
     setIsAutoPlaying(false);
-    const timer = setTimeout(() => setIsAutoPlaying(true), 10000);
-    return () => clearTimeout(timer);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
+  // After the visitor takes over, the slideshow waits 10 seconds before moving on by itself.
+  const pauseThenResume = () => {
+    pause();
+    resumeTimer.current = setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
+
+  useEffect(() => () => clearTimeout(resumeTimer.current), []);
+
+  const handleTouchStart = (e: TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
-    setIsAutoPlaying(false);
+    pause();
     setIsDragging(true);
   };
   
-  const handleTouchMove = (e: React.TouchEvent) => {
+  const handleTouchMove = (e: TouchEvent) => {
     if (isDragging) {
       setTouchEnd(e.targetTouches[0].clientX);
     }
@@ -46,26 +50,19 @@ const HomeCarousel = () => {
   
   const handleTouchEnd = () => {
     setIsDragging(false);
+    pauseThenResume();
     if (!touchEnd) return;
     if (touchStart - touchEnd > 50) nextSlide();
     else if (touchEnd - touchStart > 50) prevSlide();
     setTouchStart(0);
     setTouchEnd(0);
-    const timer = setTimeout(() => setIsAutoPlaying(true), 10000);
-    return () => clearTimeout(timer);
   };
 
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval>;
-    if (isAutoPlaying && slides.length > 1) {
-      interval = setInterval(nextSlide, slideDuration);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
+    if (!isAutoPlaying || slides.length < 2) return;
+    const interval = setInterval(nextSlide, slideDuration);
+    return () => clearInterval(interval);
   }, [isAutoPlaying, nextSlide, slides.length]);
-
-  if (slides.length === 0) return null;
 
   return (
     <div
@@ -86,8 +83,8 @@ const HomeCarousel = () => {
             {/* Background Image */}
             <div className="absolute inset-0">
               <ResponsiveImage
-                src={slide.image}
-                fallbackSrc={slide.imageFallback}
+                src={slide.photo}
+                sizes="100vw"
                 alt={slide.headline}
                 priority={index === 0}
                 className="w-full h-full object-cover brightness-[0.82]"
@@ -108,7 +105,7 @@ const HomeCarousel = () => {
                   {slide.tagline}
                 </p>
                 <Link
-                  to={slide.link}
+                  to={`/projects/${slide.projectId}`}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white border-b border-white/60 pb-1 hover:border-white transition-colors"
                 >
                   Explore Project <ArrowRight size={14} />
@@ -123,18 +120,24 @@ const HomeCarousel = () => {
       {slides.length > 1 && (
         <>
           <button
-            onClick={prevSlide}
+            onClick={() => {
+              prevSlide();
+              pauseThenResume();
+            }}
             className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-black/40 text-white backdrop-blur-sm hover:bg-black/70 transition-colors"
             aria-label="Previous slide"
           >
-            <ChevronLeft size={isMobile ? 20 : 24} />
+            <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
           </button>
           <button
-            onClick={nextSlide}
+            onClick={() => {
+              nextSlide();
+              pauseThenResume();
+            }}
             className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-black/40 text-white backdrop-blur-sm hover:bg-black/70 transition-colors"
             aria-label="Next slide"
           >
-            <ChevronRight size={isMobile ? 20 : 24} />
+            <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
           </button>
 
           {/* Indicators */}
@@ -142,7 +145,10 @@ const HomeCarousel = () => {
             {slides.map((_, index) => (
               <button
                 key={index}
-                onClick={() => goToSlide(index)}
+                onClick={() => {
+                  setCurrentIndex(index);
+                  pauseThenResume();
+                }}
                 className={`h-0.5 transition-all duration-300 ${
                   currentIndex === index ? 'w-10 md:w-14 bg-white' : 'w-4 md:w-6 bg-white/40'
                 }`}

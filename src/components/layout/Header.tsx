@@ -1,25 +1,41 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
-import categoriesData from '@/data/categories.json';
-import { Category } from '@/data/types';
-
-const categories = categoriesData as Category[];
+import { categories } from 'virtual:content';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isWorksOpen, setIsWorksOpen] = useState(false);
   const location = useLocation();
-  const isMobile = useIsMobile();
-  
   // Close menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
     setIsWorksOpen(false);
   }, [location.pathname]);
+
+  // Close the Works list with Escape or a click anywhere else
+  useEffect(() => {
+    if (!isWorksOpen) return;
+    const closeOutside = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-works-menu]')) setIsWorksOpen(false);
+    };
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsWorksOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isWorksOpen]);
+
+  // The page behind the open phone menu doesn't scroll
+  useEffect(() => {
+    document.body.classList.toggle('max-md:overflow-hidden', isMenuOpen);
+    return () => document.body.classList.remove('max-md:overflow-hidden');
+  }, [isMenuOpen]);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -35,129 +51,126 @@ const Header = () => {
         </Link>
         
         {/* Mobile Menu Button */}
-        {isMobile && (
-          <div className="flex items-center gap-4">
-            <ThemeToggle />
-            <button 
-              className="z-50 p-2" 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              <div className="w-6 flex flex-col gap-1.5">
-                <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-                <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
-                <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-              </div>
-            </button>
-          </div>
-        )}
+        <div className="flex md:hidden items-center gap-4">
+          <ThemeToggle />
+          <button 
+            className="z-50 p-2" 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+          >
+            <div className="w-6 flex flex-col gap-1.5">
+              <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+              <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`block h-0.5 bg-arch-dark transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+            </div>
+          </button>
+        </div>
         
         {/* Desktop Navigation */}
-        {!isMobile && (
-          <nav className="flex items-center gap-4 lg:gap-8">
-            <Link to="/" className={`menu-link text-sm uppercase ${isActive('/') ? 'active' : ''}`}>
-              Home
-            </Link>
-            <Link to="/about" className={`menu-link text-sm uppercase ${isActive('/about') ? 'active' : ''}`}>
-              About
-            </Link>
+        <nav className="hidden md:flex items-center gap-4 lg:gap-8">
+          <Link to="/" className={`menu-link text-sm uppercase ${isActive('/') ? 'active' : ''}`}>
+            Home
+          </Link>
+          <Link to="/about" className={`menu-link text-sm uppercase ${isActive('/about') ? 'active' : ''}`}>
+            About
+          </Link>
+          
+          {/* Works Dropdown */}
+          <div className="relative" data-works-menu>
+            <button
+              className={`menu-link text-sm uppercase flex items-center gap-1 ${(location.pathname.startsWith('/works') || location.pathname.startsWith('/projects')) ? 'active' : ''}`}
+              onClick={() => setIsWorksOpen(!isWorksOpen)}
+              aria-expanded={isWorksOpen}
+            >
+              Works <ChevronDown size={14} className={`transition-transform duration-300 ${isWorksOpen ? 'rotate-180' : ''}`} />
+            </button>
             
-            {/* Works Dropdown */}
-            <div className="relative">
-              <button
-                className={`menu-link text-sm uppercase flex items-center gap-1 ${(location.pathname.startsWith('/works') || location.pathname.startsWith('/projects')) ? 'active' : ''}`}
-                onClick={() => setIsWorksOpen(!isWorksOpen)}
-              >
-                Works <ChevronDown size={14} className={`transition-transform duration-300 ${isWorksOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isWorksOpen && (
-                <div className="absolute top-full left-0 mt-2 liquid-glass rounded-2xl py-2 min-w-32 whitespace-nowrap animate-fade-in">
-                  <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
-                    All Projects
+            {isWorksOpen && (
+              <div className="absolute top-full left-0 mt-2 liquid-glass rounded-2xl py-2 min-w-32 whitespace-nowrap animate-fade-in">
+                <Link to="/works" className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
+                  All Projects
+                </Link>
+                {categories.map(c => (
+                  <Link key={c.slug} to={`/works/${c.slug}`} className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
+                    {c.label}
                   </Link>
-                  {categories.map(c => (
-                    <Link key={c.slug} to={`/works/${c.slug}`} className="block px-4 py-1.5 text-sm hover:bg-arch-lines/5">
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-            
-            <Link to="/team" className={`menu-link text-sm uppercase ${isActive('/team') ? 'active' : ''}`}>
-              Team
-            </Link>
-            <Link to="/contact" className={`menu-link text-sm uppercase ${isActive('/contact') ? 'active' : ''}`}>
-              Contact
-            </Link>
-            <Link to="/instagram" className={`menu-link text-sm uppercase ${isActive('/instagram') ? 'active' : ''}`}>
-              Instagram
-            </Link>
-            
-            {/* Theme Toggle */}
-            <ThemeToggle />
-          </nav>
-        )}
+                ))}
+              </div>
+            )}
+          </div>
+          
+          <Link to="/team" className={`menu-link text-sm uppercase ${isActive('/team') ? 'active' : ''}`}>
+            Team
+          </Link>
+          <Link to="/contact" className={`menu-link text-sm uppercase ${isActive('/contact') ? 'active' : ''}`}>
+            Contact
+          </Link>
+          <Link to="/instagram" className={`menu-link text-sm uppercase ${isActive('/instagram') ? 'active' : ''}`}>
+            Instagram
+          </Link>
+          
+          {/* Theme Toggle */}
+          <ThemeToggle />
+        </nav>
       </div>
     </header>
       {/* Mobile menu: a floating "liquid glass" panel (see .liquid-glass in index.css).
           Outside <header> so it can sit over the page. Tapping outside the panel closes it. */}
-      {isMobile && (
+      <div
+        className={`md:hidden fixed inset-0 z-40 transition-[opacity,visibility] duration-300 ${
+          isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none invisible'
+        }`}
+        onClick={() => setIsMenuOpen(false)}
+      >
         <div
-          className={`fixed inset-0 z-40 transition-opacity duration-300 ${
-            isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          className={`liquid-glass absolute top-[72px] left-3 right-3 rounded-[28px] flex flex-col items-center gap-6 py-10 transition-transform duration-300 ${
+            isMenuOpen ? 'scale-100 translate-y-0' : 'scale-95 -translate-y-2'
           }`}
-          onClick={() => setIsMenuOpen(false)}
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className={`liquid-glass absolute top-[72px] left-3 right-3 rounded-[28px] flex flex-col items-center gap-6 py-10 transition-transform duration-300 ${
-              isMenuOpen ? 'scale-100 translate-y-0' : 'scale-95 -translate-y-2'
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Link to="/" className={`text-lg uppercase ${isActive('/') ? 'font-medium' : ''}`}>
-              Home
-            </Link>
-            <Link to="/about" className={`text-lg uppercase ${isActive('/about') ? 'font-medium' : ''}`}>
-              About
-            </Link>
+          <Link to="/" className={`text-lg uppercase ${isActive('/') ? 'font-medium' : ''}`}>
+            Home
+          </Link>
+          <Link to="/about" className={`text-lg uppercase ${isActive('/about') ? 'font-medium' : ''}`}>
+            About
+          </Link>
+          
+          {/* Works Dropdown for Mobile */}
+          <div className="flex flex-col items-center" data-works-menu>
+            <button
+              className="text-lg uppercase flex items-center gap-1"
+              onClick={() => setIsWorksOpen(!isWorksOpen)}
+              aria-expanded={isWorksOpen}
+            >
+              Works <ChevronDown size={16} className={`transition-transform duration-300 ${isWorksOpen ? 'rotate-180' : ''}`} />
+            </button>
             
-            {/* Works Dropdown for Mobile */}
-            <div className="flex flex-col items-center">
-              <button
-                className="text-lg uppercase flex items-center gap-1"
-                onClick={() => setIsWorksOpen(!isWorksOpen)}
-              >
-                Works <ChevronDown size={16} className={`transition-transform duration-300 ${isWorksOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isWorksOpen && (
-                <div className="flex flex-col items-center mt-3 space-y-3 animate-fade-in">
-                  <Link to="/works" className="text-base">
-                    All Projects
+            {isWorksOpen && (
+              <div className="flex flex-col items-center mt-3 space-y-3 animate-fade-in">
+                <Link to="/works" className="text-base">
+                  All Projects
+                </Link>
+                {categories.map(c => (
+                  <Link key={c.slug} to={`/works/${c.slug}`} className="text-base">
+                    {c.label}
                   </Link>
-                  {categories.map(c => (
-                    <Link key={c.slug} to={`/works/${c.slug}`} className="text-base">
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-            
-            <Link to="/team" className={`text-lg uppercase ${isActive('/team') ? 'font-medium' : ''}`}>
-              Team
-            </Link>
-            <Link to="/contact" className={`text-lg uppercase ${isActive('/contact') ? 'font-medium' : ''}`}>
-              Contact
-            </Link>
-            <Link to="/instagram" className={`text-lg uppercase ${isActive('/instagram') ? 'font-medium' : ''}`}>
-              Instagram
-            </Link>
+                ))}
+              </div>
+            )}
           </div>
+          
+          <Link to="/team" className={`text-lg uppercase ${isActive('/team') ? 'font-medium' : ''}`}>
+            Team
+          </Link>
+          <Link to="/contact" className={`text-lg uppercase ${isActive('/contact') ? 'font-medium' : ''}`}>
+            Contact
+          </Link>
+          <Link to="/instagram" className={`text-lg uppercase ${isActive('/instagram') ? 'font-medium' : ''}`}>
+            Instagram
+          </Link>
         </div>
-      )}
+      </div>
     </>
   );
 };

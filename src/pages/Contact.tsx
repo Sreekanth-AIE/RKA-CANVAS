@@ -1,200 +1,134 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { ExternalLink, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import { contact, site } from 'virtual:content';
 import Layout from '@/components/layout/Layout';
-import { Mail, Phone, MapPin, MessageSquare, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import contactDataRaw from '@/data/contact.json';
-import { ContactInfo } from '@/data/types';
+import PageHeader from '@/components/PageHeader';
+
+const labelClass = 'block text-xs uppercase tracking-wider text-arch-dark mb-2';
+const inputClass =
+  'w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm';
+const detailClass = 'text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono';
+
+const fields = [
+  { name: 'name', label: 'Full Name', type: 'text' },
+  { name: 'email', label: 'Email Address', type: 'email' },
+  {
+    name: 'subject',
+    label: 'Project Typology / Subject',
+    type: 'text',
+    placeholder: 'e.g. Residential Villa, Master Plan, Experience Centre',
+  },
+];
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.join(', '))}`;
 
 const Contact = () => {
-  const contact = contactDataRaw as ContactInfo;
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  // The form doesn't send anything yet; it will be connected to Netlify Forms.
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (
     <Layout>
       <section className="pt-8 md:pt-12 pb-24">
         <div className="container mx-auto px-4 max-w-5xl">
-          <header className="mb-16">
-            <span className="text-xs uppercase tracking-widest text-arch-medium block mb-2 font-mono">
-              Inquiries & Commissions
-            </span>
-            <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
-              Contact Ravi Kumbham Architects
-            </h1>
-            <p className="text-arch-medium text-lg font-light max-w-2xl leading-relaxed">
-              We welcome dialogue with prospective clients, developers, and collaborators regarding architectural commissions, master plans, and ecological design.
-            </p>
-          </header>
+          <PageHeader kicker={contact.kicker} heading={contact.heading} intro={contact.body} />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Contact Form */}
             <div>
               <h2 className="text-2xl font-light mb-6 flex items-center gap-2 text-arch-dark">
                 <MessageSquare size={20} className="text-arch-medium" />
-                Initiate a Project
+                {contact.form_heading}
               </h2>
-              <p className="text-arch-medium mb-8 text-sm font-light">
-                Please provide details regarding your site, scope of work, and project timeline. Our team will review and respond promptly.
-              </p>
+              <p className="text-arch-medium mb-8 text-sm font-light">{contact.form_intro}</p>
 
               {submitted ? (
-                <div className="p-6 bg-arch-lines/10 border border-arch-lines/30 text-arch-dark text-sm animate-fade-in">
-                  Thank you for contacting Ravi Kumbham Architects. We have received your inquiry and will be in touch shortly.
+                <div
+                  role="status"
+                  className="p-6 bg-arch-lines/10 border border-arch-lines/30 text-arch-dark text-sm animate-fade-in"
+                >
+                  {contact.form_thanks}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {fields.map(({ name, label, type, placeholder }) => (
+                    <div key={name}>
+                      <label htmlFor={name} className={labelClass}>{label}</label>
+                      <input id={name} name={name} type={type} placeholder={placeholder} required className={inputClass} />
+                    </div>
+                  ))}
                   <div>
-                    <label htmlFor="name" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
-                    />
+                    <label htmlFor="message" className={labelClass}>Project Overview</label>
+                    <textarea id="message" name="message" rows={5} required className={inputClass} />
                   </div>
-
-                  <div>
-                    <label htmlFor="email" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="subject" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
-                      Project Typology / Subject
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="e.g. Residential Villa, Master Plan, Experience Centre"
-                      required
-                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-xs uppercase tracking-wider text-arch-dark mb-2">
-                      Project Overview
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={5}
-                      className="w-full px-3 py-2 border border-arch-lines/40 focus:border-arch-dark focus:outline-none bg-transparent rounded-none text-sm"
-                    ></textarea>
-                  </div>
-
-                  <Button
+                  <button
                     type="submit"
-                    className="bg-arch-dark hover:bg-black text-white px-8 py-3 rounded-none uppercase text-xs tracking-widest font-medium"
+                    className="inline-flex items-center justify-center h-10 px-8 bg-arch-dark text-white hover:bg-black dark:text-arch-background dark:hover:bg-white uppercase text-xs tracking-widest font-medium transition-colors"
                   >
                     Send Inquiry
-                  </Button>
+                  </button>
                 </form>
               )}
             </div>
 
-            {/* Office Details */}
             <div className="lg:pl-6 border-t lg:border-t-0 lg:border-l border-arch-lines/15 pt-8 lg:pt-0">
-              <h2 className="text-2xl font-light mb-6 text-arch-dark">Office Details</h2>
-              <p className="text-arch-medium mb-8 text-sm font-light leading-relaxed">
-                Our main office is situated in Hyderabad, Telangana. Consultations are available both at our office and on site by prior appointment.
-              </p>
+              <h2 className="text-2xl font-light mb-6 text-arch-dark">{contact.office_heading}</h2>
+              <p className="text-arch-medium mb-8 text-sm font-light leading-relaxed">{contact.office_intro}</p>
 
               <div className="space-y-6 text-sm">
                 <div className="flex items-start gap-4">
                   <Mail size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Email</h3>
-                    <a href={`mailto:${contact.Email || '[email address]'}`} className="text-arch-dark hover:underline">
-                      {contact.Email || '[email address]'}
-                    </a>
+                    <h3 className={detailClass}>Email</h3>
+                    <a href={`mailto:${site.email}`} className="text-arch-dark hover:underline">{site.email}</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <Phone size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Phone</h3>
-                    <span className="text-arch-dark">
-                      {contact.Phone || '+91 [Phone Number]'}
-                    </span>
+                    <h3 className={detailClass}>Phone</h3>
+                    <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="text-arch-dark hover:underline">{site.phone}</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <MapPin size={18} className="text-arch-medium flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Office Address</h3>
+                    <h3 className={detailClass}>Office Address</h3>
                     <address className="not-italic text-arch-dark leading-relaxed font-light">
-                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Ravi Kumbham Architects'}<br />
-                      {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
-                      {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
+                      {site.address.map(line => (
+                        <div key={line}>{line}</div>
+                      ))}
                     </address>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-arch-lines/15">
                   <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-3 font-mono">Office Hours</h3>
-                  <div className="grid grid-cols-2 gap-2 text-xs text-arch-dark font-light">
-                    <div className="text-arch-medium">Monday – Friday:</div>
-                    <div>{contact.Office_Hours_Weekdays || '9:30 AM – 6:30 PM'}</div>
-                    <div className="text-arch-medium">Saturday:</div>
-                    <div>{contact.Office_Hours_Saturday || 'By appointment'}</div>
-                    <div className="text-arch-medium">Sunday:</div>
-                    <div>{contact.Office_Hours_Sunday || 'Closed'}</div>
-                  </div>
+                  <dl className="grid grid-cols-2 gap-2 text-xs text-arch-dark font-light">
+                    {site.hours.map(({ days, time }) => (
+                      <div key={days} className="contents">
+                        <dt className="text-arch-medium">{days}:</dt>
+                        <dd>{time}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
 
-                {contact.Google_Maps_URL && (
-                  <div className="pt-2">
-                    <a
-                      href={contact.Google_Maps_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-arch-dark underline underline-offset-4 hover:text-arch-medium"
-                    >
-                      View on Google Maps <ExternalLink size={12} />
-                    </a>
-                  </div>
-                )}
+                <div className="pt-2">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-arch-dark underline underline-offset-4 hover:text-arch-medium"
+                  >
+                    View on Google Maps <ExternalLink size={12} />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

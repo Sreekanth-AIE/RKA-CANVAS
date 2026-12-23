@@ -2,48 +2,56 @@
 
 Portfolio and project gallery for an architecture and master-planning practice in Hyderabad, Telangana. Hosted on Netlify.
 
-## Tech stack
-
-- Vite + React 18 + TypeScript
-- Tailwind CSS (shadcn/ui components)
-- React Router
+Built with Vite, React 18, TypeScript, Tailwind CSS and React Router.
 
 ## Run locally
 
-Requires Node.js 18+.
+Requires Node.js 20 or newer.
 
 ```sh
 npm install
 npm run dev          # http://localhost:8080
 ```
 
-## Updating content
-
-All site text and project data come from the Excel workbook in the project root.
-
-1. Edit `site_data.xlsx` (sheets: Projects, Categories, Hero_Carousel, About, Team, Contact, Instagram).
-   - **Project web addresses are made automatically from the Title**: "Mr. A.V. Reddy’s Residence" → `/projects/mr-av-reddy-residence`. Nobody types IDs. The same ID names the project's photo folder `public/projects/<id>/`. Rules: `scripts/lib/project-id.mjs`.
-   - **Projects → Category** must match a **Label** (or **Slug**) in the Categories sheet.
-   - **Projects → Show_On_Website (Y/N)**: `N` keeps the project off the site.
-   - **Categories**: one row per category. **Label**, **Heading** and **Intro** can be reworded any time; **Slug** is the address `/works/<Slug>`, so keep it short and don't change it.
-   - **Hero_Carousel → Project**: the project's Title as written in the Projects sheet.
-   - If something is wrong, the sync (and the Netlify build) stops with a list of what to fix.
-2. Run `npm run sync:data` to regenerate the JSON files in `src/data/`.
-   Or run `npm run dev:watch` alongside `npm run dev` to sync automatically when the workbook is saved.
-
-Project images live in `public/projects/<project-id>/` as `picture-1.webp`, `picture-1.jpg`, and so on, with an `images.json` manifest. `scripts/process-images.py` creates them from the original photos; it reads which original folder belongs to which project from the Projects sheet (`Folder_Name`).
-
-## Scripts
-
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the development server |
-| `npm run sync:data` | Convert the Excel workbook to `src/data/*.json` |
-| `npm run dev:watch` | Watch the workbook and re-sync on save |
-| `npm run build` | Sync data, then build the production site into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Run ESLint |
+| `npm run check` | Type-check and lint |
+| `npm run build` | Check the content, then build the site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+
+## Updating content
+
+All text and project data are Markdown files in `content/`. Save a file while `npm run dev` runs and the page reloads.
+
+| File | What it holds |
+|---|---|
+| `site.md` | Firm name, email, phone, address, office hours, Instagram link |
+| `home.md` | Slideshow and the philosophy text |
+| `about.md`, `team.md`, `works.md`, `contact.md`, `instagram.md` | The texts of that page |
+| `categories.md` | Project categories, in menu order |
+| `projects/*.md` | One file per project |
+
+Each file has its fields between two `---` lines. Text below the second `---` is normal paragraphs, separated by an empty line.
+A value in `[square brackets]` is a placeholder for information still to come.
+
+If something is wrong (a photo that doesn't exist, a misspelt field, an unknown category), the build stops and lists what to fix.
+
+### Projects
+
+- **Web address**: made from the `title`, so nobody types IDs. "Mr. A.V. Reddy’s Residence" → `/projects/mr-av-reddy-residence`. The project's photo folder has the same name: `public/projects/mr-av-reddy-residence/`. Changing a title changes both, so rename the folder too. Rules: `plugins/content/project-id.ts`.
+- **`photos`**: file names in display order. The first one is the cover.
+- **`order`**: position in the project lists.
+- **`featured: true`** shows the project on the home page. **`show: false`** keeps it off the site.
+- **`category`**: a `slug` from `categories.md`.
+
+To add a project, copy an existing project file, change its fields, and put the photos in the matching folder.
+
+## Code
+
+- `plugins/content/` reads and checks `content/` during the build. Pages import the result from `virtual:content`.
+- `src/pages/` has one file per page, `src/components/` the shared parts.
 
 ## Deployment
 
-Netlify runs `npm run build` and publishes `dist/` (Node 22). All Netlify settings are in `netlify.toml`: build command, the single-page-app fallback to `index.html`, security headers and caching.
+Netlify runs `npm run build` and publishes `dist/`. All Netlify settings are in `netlify.toml`.
