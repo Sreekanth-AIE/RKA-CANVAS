@@ -35,4 +35,8 @@ photos:
     alt: Small walled court with a flowering frangipani tree and a stone bench
 ---
 
-Expansive luxury villa designed with volumetric massing, shaded verandahs, and integrated landscape courts.
+Clay-tile roofs over walls of grey stone and white plaster, with rooms that open to a planted court.
+
+The house stands beside an open grass field in Tukkuguda. Instead of one large roof it has several smaller ones, covered in clay tiles.
+
+Inside, round clay inserts pattern the ceilings. A timber stair climbs beside a stone wall, and tall windows light the double-height hall. The sitting room looks out to the garden, and a small walled court holds a frangipani tree.

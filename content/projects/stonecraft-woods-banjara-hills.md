@@ -17,4 +17,6 @@ photos:
     alt: "Design image: planted balconies on every floor of the apartment building"
 ---
 
-Exclusive low-density boutique luxury apartments offering bespoke single-floor residences in prime Banjara Hills.
+An apartment building for Banjara Hills with brick side walls and planted balconies on every floor.
+
+The pictures are computer drawings of the design.

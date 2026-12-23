@@ -27,4 +27,8 @@ photos:
     alt: Front of a white villa with a wide terrace and paved drive
 ---
 
-Community-centric group housing development blending generous communal courtyards with efficient modern dwelling units.
+White villas along planted streets in Kompally, each with deep balconies and open steel pergolas.
+
+The villas stand in rows on both sides of the streets, with young trees and strips of planting in front of them. Wide terraces look over the paved drives.
+
+A sharply angled white building stands at the centre.

@@ -31,4 +31,8 @@ photos:
     alt: Bougainvillea in a round stone planter
 ---
 
-Holistic master-planned creative campus integrating architectural design studios with resilient native forests.
+Red earth roads run between dense trees on a large plotted layout at Shamshabad.
+
+The aerial view shows the plots and the boundary of the site.
+
+Among the trees stands a tall building of stone and slender steel. A round window in its stone wall frames the green outside.

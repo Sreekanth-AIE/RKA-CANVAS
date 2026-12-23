@@ -17,4 +17,6 @@ photos:
     alt: Side view of the stacked white and grey volumes
 ---
 
-Dual residential pavilions designed as a unified architectural composition within an exclusive Jubilee Hills neighborhood.
+Two homes in Jubilee Hills, read together as one stack of white and grey volumes.
+
+Balconies and deep openings are cut into the blocks.

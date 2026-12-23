@@ -17,4 +17,6 @@ photos:
     alt: Long planted driveway leading to the white house
 ---
 
-Modern residential villa emphasizing privacy, natural day-lighting, and understated material elegance.
+A white house at the edge of the water in Kokapet, seen across planted terraces.
+
+A long drive with a strip of green leads past clipped shrubs to the entrance.

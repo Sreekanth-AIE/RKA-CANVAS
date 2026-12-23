@@ -29,4 +29,8 @@ photos:
     alt: Swimming pool with the verandah and trees behind it
 ---
 
-Bespoke private farmhouse retreat set in Turkapally, blending contemporary pavilion architecture with native greenery.
+A farmhouse in Turkapally arranged around an open courtyard, with wooden columns, clay-tile roofs and a deep red floor.
+
+Turned wooden columns hold up the clay-tile roof, and the red floor runs around a pale court where a single tree grows. Carved doors mark the rooms along the verandah.
+
+On the garden side, a long verandah faces the swimming pool.

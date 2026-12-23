@@ -25,4 +25,6 @@ photos:
     alt: Two round glass buildings joined by brick walls, during construction
 ---
 
-Flagship commercial experience centre and international workspace highlighting biophilic materials and raw concrete finishes.
+Two round buildings of steel and glass in Kokapet, joined by brick walls.
+
+Inside, a ring of upper galleries looks down on a round hall, where a tree grows under a round skylight.

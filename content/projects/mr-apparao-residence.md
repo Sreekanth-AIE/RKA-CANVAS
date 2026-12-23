@@ -25,4 +25,8 @@ photos:
     alt: Staircase with steel railings against an exposed concrete wall
 ---
 
-Sophisticated urban residence characterized by bold cantilevers, stone cladding, and private courtyard gardens.
+White volumes and bands of exposed concrete step out over the garden wall in Jubilee Hills.
+
+Inside, bare concrete meets pale veined stone. A bridge with steel railings crosses under a concrete ceiling, and daylight falls from above into the bathroom.
+
+Tall concrete fins screen a passage beside a glazed wall, under a ceiling of timber slats.

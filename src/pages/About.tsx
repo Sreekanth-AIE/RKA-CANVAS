@@ -7,16 +7,16 @@ import { isPlaceholder } from '@/lib/placeholder';
 
 const About = () => (
   <Layout>
-    {/* On every screen the card sits on the water of the pool, so the house stays in view. */}
+    {/* The card sits on the sky, so the house stays in view. */}
     <section className="relative h-[78svh] md:h-[calc(100svh-4rem)] min-h-[520px] max-h-[1000px]">
       <ResponsiveImage
         src={about.photo}
         alt=""
         priority
         sizes="100vw"
-        className="w-full h-full object-cover object-[38%_50%] md:object-[50%_62%]"
+        className="w-full h-full object-cover object-[72%_50%] md:object-[50%_80%]"
       />
-      <div className="absolute inset-x-0 bottom-4 md:bottom-10">
+      <div className="absolute inset-x-0 top-4 md:top-10">
         <div className="container mx-auto px-4">
           <h1 className="bg-arch-background text-arch-dark max-w-lg px-6 py-6 md:px-9 md:py-8 text-3xl md:text-[2.6rem] leading-[1.15] font-light tracking-tight">
             {about.heading}

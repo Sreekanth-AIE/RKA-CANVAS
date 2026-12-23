@@ -25,4 +25,8 @@ photos:
     alt: Hand-coloured floor plan with rooms arranged around courts and verandahs
 ---
 
-Lakefront-adjacent private residence currently underway, balancing thermal comfort and expressive form.
+A concrete house near the water at Gandipet, with a thin roof that curves upward over an open pavilion.
+
+The upper room reaches out beyond the walls below, and the upper floor looks towards the water.
+
+The hand-coloured plan shows the rooms arranged around courts and verandahs.

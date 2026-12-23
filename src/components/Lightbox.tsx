@@ -1,6 +1,7 @@
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { Project } from '../../plugins/content/schema';
+import ZoomablePhoto from '@/components/ZoomablePhoto';
 import { assetUrl } from '@/lib/asset-url';
 
 interface LightboxProps {
@@ -21,6 +22,12 @@ const Lightbox = ({ project, index, onChange, onClose }: LightboxProps) => {
     return () => document.body.classList.remove('overflow-hidden');
   }, []);
 
+  // The next photo is loaded early, so it is there when the visitor moves on.
+  const next = photos[(index + 1) % photos.length].src;
+  useEffect(() => {
+    new Image().src = assetUrl(next);
+  }, [next]);
+
   const step = (by: number) => onChange((index + by + photos.length) % photos.length);
 
   const handleKeyDown = (e: KeyboardEvent) => {
@@ -31,17 +38,13 @@ const Lightbox = ({ project, index, onChange, onClose }: LightboxProps) => {
   // Closing the dialog itself (instead of just removing it) puts the keyboard focus back on the photo that was clicked.
   const close = () => dialog.current?.close();
 
-  const closeOnBackground = (e: MouseEvent) => {
-    if (e.target === e.currentTarget) close();
-  };
-
   return (
     <dialog
       ref={dialog}
       aria-label={`${project.title} photos`}
       onClose={onClose}
       onKeyDown={handleKeyDown}
-      className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/95 text-white flex flex-col justify-between p-4 md:p-8 animate-fade-in select-none"
+      className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/95 text-white flex flex-col justify-between p-2 md:p-4 overflow-hidden animate-fade-in select-none"
     >
       <div className="flex justify-between items-center text-white/80 z-10">
         <span className="text-xs uppercase tracking-widest">
@@ -52,34 +55,33 @@ const Lightbox = ({ project, index, onChange, onClose }: LightboxProps) => {
         </button>
       </div>
 
-      <div className="relative flex-1 flex items-center justify-center overflow-hidden my-4" onClick={closeOnBackground}>
-        <img
-          src={assetUrl(photos[index].src)}
-          alt={photos[index].alt}
-          className="max-h-[82vh] max-w-[92vw] object-contain transition-opacity duration-300"
-        />
-        {photos.length > 1 && (
-          <>
-            <button
-              onClick={() => step(-1)}
-              className="absolute left-2 md:left-6 p-3 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full transition-colors"
-              aria-label="Previous photo"
-            >
-              <ChevronLeft size={28} />
-            </button>
-            <button
-              onClick={() => step(1)}
-              className="absolute right-2 md:right-6 p-3 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full transition-colors"
-              aria-label="Next photo"
-            >
-              <ChevronRight size={28} />
-            </button>
-          </>
-        )}
+      <div className="flex-1 min-h-0 my-2">
+        <ZoomablePhoto photo={photos[index]} onBackgroundClick={close}>
+          {photos.length > 1 && (
+            <>
+              <button
+                onClick={() => step(-1)}
+                className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full transition-colors"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={28} />
+              </button>
+              <button
+                onClick={() => step(1)}
+                className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 text-white/70 hover:text-white bg-black/40 hover:bg-black/70 rounded-full transition-colors"
+                aria-label="Next photo"
+              >
+                <ChevronRight size={28} />
+              </button>
+            </>
+          )}
+        </ZoomablePhoto>
       </div>
 
       <div className="text-center text-white/60 text-xs">
-        {project.title} — {project.location}
+        {project.title}, {project.location}
+        <span className="block mt-0.5 [@media(pointer:coarse)]:hidden">Scroll to zoom</span>
+        <span className="hidden mt-0.5 [@media(pointer:coarse)]:block">Pinch to zoom</span>
       </div>
     </dialog>
   );

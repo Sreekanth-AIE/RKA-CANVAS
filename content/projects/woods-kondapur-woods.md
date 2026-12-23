@@ -17,4 +17,6 @@ photos:
     alt: Street of white houses with planted terraces
 ---
 
-Modern multi-family residential enclave structured around green buffer zones in high-density Kondapur.
+A street of white houses in Kondapur, with planted terraces and entrances.
+
+A stone wall carries the name at the gate.

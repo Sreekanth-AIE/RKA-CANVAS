@@ -1,6 +1,6 @@
 ---
 heading: Architecture rooted in land, light and breeze
-photo: /projects/kse-farm-house/kse-farm-house-pool-front.webp
+photo: /projects/mr-karnati-srinivas-residence/mr-karnati-srinivas-residence-clay-tile-roofs.webp
 
 sections:
   - title: The founder

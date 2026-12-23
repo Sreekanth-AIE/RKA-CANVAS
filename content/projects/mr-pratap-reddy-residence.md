@@ -47,4 +47,8 @@ photos:
     alt: Patterned brick corner seen from below during construction
 ---
 
-Contemporary bespoke residence crafted with rich natural textures, double-height volumes, and open garden views.
+A long house of brick, white plaster and timber in Tukkuguda, with a curved concrete canopy over the entrance.
+
+Projecting bricks turn one corner of the house into a rippling wall that changes with the sun.
+
+Rooms and water meet in several places: a timber-framed sitting room projects over a pool, and a patterned channel runs beside a glazed room. Stepping stones cross the garden.

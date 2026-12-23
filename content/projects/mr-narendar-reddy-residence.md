@@ -23,4 +23,8 @@ photos:
     alt: Dining room with a dark stone table and sheer curtains
 ---
 
-Luxury gated villa residence featuring clean minimalist lines, expansive glazing, and seamless indoor-outdoor living.
+A white house with timber-framed windows, set behind trees in Kokapet.
+
+The living room rises two floors, with a glass-edged gallery along one side.
+
+A timber walkway crosses a narrow water channel beside the glazed wall.

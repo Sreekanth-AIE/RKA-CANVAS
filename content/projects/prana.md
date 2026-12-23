@@ -51,4 +51,8 @@ photos:
     alt: Two pavilions with glowing timber ceilings across the lawn at dusk
 ---
 
-Flagship ecological master plan and experiential sanctuary featuring dense Miyawaki micro-forests, water retention, and sustainable architecture.
+A master plan at Amdapur, Moinabad, with an experience centre in a garden of broad-leaved plants, ponds and stone paths.
+
+The aerial view shows the whole site and its boundary. The experience centre is where visitors arrive: glass-fronted pavilions under sloping roofs face a lawn, a dark stone pond and fountains.
+
+Stepping stones lead through dense planting, and covered walkways connect the pavilions. The landscape work includes a Miyawaki forest, where many native trees are planted close together.
