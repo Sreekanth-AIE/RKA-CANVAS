@@ -1,4 +1,4 @@
-# RK Architects — Portfolio Website
+# Ravi Kumbham Architects — Portfolio Website
 
 Portfolio and project gallery for an architecture and master-planning practice in Hyderabad, Telangana. Hosted on Netlify.
 

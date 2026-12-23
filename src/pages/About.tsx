@@ -28,7 +28,7 @@ const About = () => {
               The Practice
             </span>
             <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
-              About RK Architects
+              About Ravi Kumbham Architects
             </h1>
             <p className="text-arch-medium text-lg font-light max-w-2xl">
               An architectural atelier and master planning practice crafting contextual, enduring environments across Telangana.

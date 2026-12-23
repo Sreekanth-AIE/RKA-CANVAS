@@ -21,7 +21,7 @@ const Team = () => {
               Our Team
             </h1>
             <p className="text-arch-medium text-lg font-light max-w-2xl leading-relaxed">
-              RK Architects brings together architects, master planners, and ecological designers dedicated to shaping the built environment with spatial rigor and environmental consciousness.
+              Ravi Kumbham Architects brings together architects, master planners, and ecological designers dedicated to shaping the built environment with spatial rigor and environmental consciousness.
             </p>
           </header>
 

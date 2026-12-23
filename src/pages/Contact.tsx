@@ -36,7 +36,7 @@ const Contact = () => {
               Inquiries & Commissions
             </span>
             <h1 className="text-4xl md:text-5xl font-light text-arch-dark tracking-tight mb-4">
-              Contact RK Architects
+              Contact Ravi Kumbham Architects
             </h1>
             <p className="text-arch-medium text-lg font-light max-w-2xl leading-relaxed">
               We welcome dialogue with prospective clients, developers, and collaborators regarding architectural commissions, master plans, and ecological design.
@@ -56,7 +56,7 @@ const Contact = () => {
 
               {submitted ? (
                 <div className="p-6 bg-arch-lines/10 border border-arch-lines/30 text-arch-dark text-sm animate-fade-in">
-                  Thank you for contacting RK Architects. We have received your inquiry and will be in touch shortly.
+                  Thank you for contacting Ravi Kumbham Architects. We have received your inquiry and will be in touch shortly.
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -164,7 +164,7 @@ const Contact = () => {
                   <div>
                     <h3 className="text-xs uppercase tracking-wider text-arch-medium mb-1 font-mono">Office Address</h3>
                     <address className="not-italic text-arch-dark leading-relaxed font-light">
-                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'RK Architects'}<br />
+                      {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Ravi Kumbham Architects'}<br />
                       {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
                       {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
                     </address>

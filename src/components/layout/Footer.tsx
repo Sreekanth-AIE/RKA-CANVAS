@@ -19,7 +19,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Firm Contact */}
           <div className="space-y-4">
-            <h3 className="text-xl font-light mb-4">{contact.Firm_Name || 'RK Architects'}</h3>
+            <h3 className="text-xl font-light mb-4">{contact.Firm_Name || 'Ravi Kumbham Architects'}</h3>
             <p className="flex items-center gap-2 text-arch-medium text-sm">
               <Mail size={16} />
               <a href={`mailto:${contact.Email || '[email address]'}`} className="hover:text-arch-dark">
@@ -35,7 +35,7 @@ const Footer = () => {
             <p className="flex items-start gap-2 text-arch-medium text-sm">
               <MapPin size={16} className="mt-1 flex-shrink-0" />
               <span>
-                {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'RK Architects'}<br />
+                {contact.Address_Line_1?.replace(/^\[|\]$/g, '') || 'Ravi Kumbham Architects'}<br />
                 {contact.Address_Line_2?.replace(/^\[|\]$/g, '') || 'Jubilee Hills / Kokapet'}<br />
                 {contact.City_Pincode?.replace(/^\[|\]$/g, '') || 'Hyderabad, Telangana'}
               </span>
@@ -82,7 +82,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="mt-16 pt-6 border-t border-arch-lines/10 text-xs text-arch-medium flex flex-col md:flex-row justify-between gap-4 font-mono">
-          <p>© {currentYear} {contact.Firm_Name || 'RK Architects'}. All rights reserved.</p>
+          <p>© {currentYear} {contact.Firm_Name || 'Ravi Kumbham Architects'}. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/works" className="hover:text-arch-dark">Portfolio</Link>
             <Link to="/contact" className="hover:text-arch-dark">Contact Atelier</Link>

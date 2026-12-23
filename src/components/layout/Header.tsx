@@ -29,8 +29,8 @@ const Header = () => {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="z-50">
-          <div className="font-medium text-lg md:text-xl tracking-wide">
-            <span className="font-semibold">RK</span> <span className="font-light">Architects</span>
+          <div className="font-medium text-base sm:text-lg lg:text-xl tracking-wide whitespace-nowrap">
+            <span className="font-semibold">Ravi Kumbham</span> <span className="font-light">Architects</span>
           </div>
         </Link>
         
@@ -54,7 +54,7 @@ const Header = () => {
         
         {/* Desktop Navigation */}
         {!isMobile && (
-          <nav className="flex items-center gap-8">
+          <nav className="flex items-center gap-4 lg:gap-8">
             <Link to="/" className={`menu-link text-sm uppercase ${isActive('/') ? 'active' : ''}`}>
               Home
             </Link>

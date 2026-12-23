@@ -1,4 +1,4 @@
-# Netlify configuration for the RK Architects website.
+# Netlify configuration for the Ravi Kumbham Architects website.
 # Netlify reads this file on every deploy from GitHub.
 
 [build]
